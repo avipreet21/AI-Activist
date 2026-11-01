@@ -22,7 +22,7 @@ public abstract class character {
                 }
                 break;
             case "down":
-                if (position_y < board.row_siz e){
+                if (position_y < board.row_siz) {
                     position_y++;
                 }
                 break;
@@ -39,3 +39,34 @@ public abstract class character {
         }
     }
 }
+
+/**
+ * 
+ * Represents activist(main character) of the game
+ */
+class maincharacter extends character {
+    private int score;
+    private int rewards_collected;
+    /**
+     * if player collects petition, player gets 10 points.
+     */
+    public void reward_collected() {
+        score = score + 10;
+    }
+
+    /**
+     * if player collects shield, player gets 20 points.
+     */
+    public void bonus_collected() {
+        score = score + 20;
+    }
+
+    /** 
+     * if player collects shield, 20 points debucts from score.
+     */
+    public void punishment_collected(){
+        score = score -20;
+    }
+
+}
+
