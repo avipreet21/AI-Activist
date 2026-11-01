@@ -22,8 +22,8 @@ replay_pid*
 # =========================
 # Maven
 # =========================
-target/
-.mvn/timing.properties
+aiactivist/target/
+aiactivist/.mvn/timing.properties
 
 # =========================
 # VS Code
