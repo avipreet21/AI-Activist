@@ -15,7 +15,7 @@ public abstract class character {
      * @param direction four types of direction up, down, left and right
      */
     public void move(String direction, board gameboard) {
-        if (!gameboard.canmove()) {
+        if (!gameboard.iswalkable()) {
             switch (direction) {
                 case "up":
                     if (position_y > 0) {
