@@ -15,29 +15,27 @@ public abstract class character {
      * @param direction four types of direction up, down, left and right
      */
     public void move(String direction, board gameboard) {
-        if (!gameboard.iswalkable()) {
-            switch (direction) {
-                case "up":
-                    if (position_y > 0) {
-                        position_y--;
-                    }
-                    break;
-                case "down":
-                    if (position_y < gameboard.row_siz) {
-                        position_y++;
-                    }
-                    break;
-                case "left":
-                    if (position_x > 0) {
-                        position_x--;
-                    }
-                    break;
-                case "right":
-                    if (position_x < gameboard.column_size) {
-                        position_x++;
-                    }
-                    break;
-            }
+        switch (direction) {
+            case "up":
+                if (position_y > 0 && gameboard.iswalkable(position_x, position_y - 1)) {
+                    position_y--;
+                }
+                break;
+            case "down":
+                if (position_y < gameboard.row_siz && gameboard.iswalkable(position_x, position_y + 1)) {
+                    position_y++;
+                }
+                break;
+            case "left":
+                if (position_x > 0 && gameboard.iswalkable(position_x - 1, position_y)) {
+                    position_x--;
+                }
+                break;
+            case "right":
+                if (position_x < gameboard.column_size && gameboard.iswalkable(position_x + 1, position_y - 1)) {
+                    position_x++;
+                }
+                break;
         }
     }
 }
@@ -69,5 +67,23 @@ class maincharacter extends character {
      */
     public void punishment_collected() {
         score = score - 20;
+    }
+}
+
+/**
+ * 
+ * Represents enemie (CEO's) of the game
+ */
+class enemie extends character {
+    private String name;
+
+    /**
+     * overrides move from parent class(character)
+     * 
+     * @param activist object of character(activist) to get access to positon of
+     *                 activist
+     */
+    public void move(character activist) {
+
     }
 }
