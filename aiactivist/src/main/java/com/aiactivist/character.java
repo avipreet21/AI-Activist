@@ -28,7 +28,7 @@ public abstract class character {
                 }
                 break;
             case "down":
-                if (position_y < gameboard.row_siz && gameboard.iswalkable(position_x, position_y + 1)) {
+                if (position_y < gameboard.row_size && gameboard.iswalkable(position_x, position_y + 1)) {
                     position_y++;
                 }
                 break;
