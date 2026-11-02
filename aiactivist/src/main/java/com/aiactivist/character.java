@@ -38,7 +38,7 @@ public abstract class character {
                 }
                 break;
             case "right":
-                if (position_x < gameboard.column_size && gameboard.iswalkable(position_x + 1, position_y - 1)) {
+                if (position_x < gameboard.column_size && gameboard.iswalkable(position_x + 1, position_y)) {
                     position_x++;
                 }
                 break;
