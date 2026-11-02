@@ -11,8 +11,9 @@ import java.util.HashMap;
  */
 
 public abstract class character {
-    protected int position_x;
-    protected int position_y;
+    protected position pos = new position();
+
+    pos.set_row(1);pos.set_col(0);
 
     /**
      * move by editing position of character
@@ -23,23 +24,24 @@ public abstract class character {
     public void move(String direction, board gameboard) {
         switch (direction) {
             case "up":
-                if (position_y > 0 && gameboard.iswalkable(position_x, position_y - 1)) {
-                    position_y--;
+                if (pos.get_row() > 0 && gameboard.iswalkable(pos.get_col(), pos.get_row() - 1)) {
+                    pos.move_up();
                 }
                 break;
             case "down":
-                if (position_y < gameboard.row_size && gameboard.iswalkable(position_x, position_y + 1)) {
-                    position_y++;
+                if (pos.get_row() < gameboard.row_size && gameboard.iswalkable(pos.get_col(), pos.get_row() + 1)) {
+                    pos.move_down();
+                    ;
                 }
                 break;
             case "left":
-                if (position_x > 0 && gameboard.iswalkable(position_x - 1, position_y)) {
-                    position_x--;
+                if (pos.get_col() > 0 && gameboard.iswalkable(pos.get_col() - 1, pos.get_row())) {
+                    pos.move_left();
                 }
                 break;
             case "right":
-                if (position_x < gameboard.column_size && gameboard.iswalkable(position_x + 1, position_y)) {
-                    position_x++;
+                if (pos.get_col() < gameboard.column_size && gameboard.iswalkable(pos.get_col() + 1, pos.get_row())) {
+                    pos.move_right();
                 }
                 break;
         }
