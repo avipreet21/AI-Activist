@@ -2,8 +2,8 @@ package com.aiactivist;
 
 import java.util.Queue;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Map;
+import java.util.HashMap;
 
 /**
  * 
@@ -94,7 +94,7 @@ class enemie extends character {
 
         Queue<int[]> queue = new ArrayDeque<>();
         boolean[][] visited = new boolean[gameboard.row_size][gameboard.column_size];
-        ArrayList<int[]> parent = new ArrayList<>();
+        Map<String, int[]> parent = new HashMap<>();
 
         int[] direction_x = { 0, 0, 1, -1 };
         int[] direction_y = { -1, 1, 0, 0 };
@@ -103,7 +103,6 @@ class enemie extends character {
 
         do {
             int[] pop = queue.remove();
-
             if (pop[0] == activist.position_x && pop[1] == activist.position_y) {
                 break;
             }
@@ -111,12 +110,32 @@ class enemie extends character {
             for (int i = 0; i < 4; i++) {
                 int new_x = pop[0] + direction_x[i];
                 int new_y = pop[1] + direction_y[i];
-                if (gameboard.iswalkable(new_x, new_y) && !visited[new_x][new_y]) {
+                if (gameboard.iswalkable(new_x, new_y) && !visited[new_y][new_x]) {
                     queue.add(new int[] { new_x, new_y });
+                    visited[new_y][new_x] = true;
+
+                    String key = new_x + "," + new_y;
+                    parent.put(key, pop);
                 }
             }
-
-            visited[pop[0]][pop[1]] = true;
         } while (!queue.isEmpty());
+
+        int[] target = { activist.position_x, activist.position_y };
+
+        while (true) {
+            int[] previous = parent.get(target[0] + "," + target[1]);
+
+            if (previous == null) {
+                return;
+            }
+
+            if (previous[0] == activist.position_x && previous[1] == activist.position_y) {
+                break;
+            }
+
+            target = previous;
+        }
+        position_x = target[0];
+        position_y = target[1];
     }
 }
