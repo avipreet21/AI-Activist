@@ -59,6 +59,7 @@ class maincharacter extends character {
      */
     public void reward_collected() {
         score = score + 10;
+        total_rewards_collected++;
     }
 
     /**
