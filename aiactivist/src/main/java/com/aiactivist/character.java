@@ -1,5 +1,10 @@
 package com.aiactivist;
 
+import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+
 /**
  * 
  * Represents Characters such as hero(activist) and enemies(CEOs).
@@ -13,6 +18,7 @@ public abstract class character {
      * move by editing position of character
      * 
      * @param direction four types of direction up, down, left and right
+     * @param gameboard 2D grid build by class board
      */
     public void move(String direction, board gameboard) {
         switch (direction) {
@@ -80,10 +86,37 @@ class enemie extends character {
     /**
      * overrides move from parent class(character)
      * 
-     * @param activist object of character(activist) to get access to positon of
-     *                 activist
+     * @param activist  instance of character(activist) to get access to positon of
+     *                  activist
+     * @param gameboard 2D grid build by class board
      */
-    public void move(character activist) {
+    public void move(character activist, board gameboard) {
 
+        Queue<int[]> queue = new ArrayDeque<>();
+        boolean[][] visited = new boolean[gameboard.row_size][gameboard.column_size];
+        ArrayList<int[]> parent = new ArrayList<>();
+
+        int[] direction_x = { 0, 0, 1, -1 };
+        int[] direction_y = { -1, 1, 0, 0 };
+
+        queue.add(new int[] { position_x, position_y });
+
+        do {
+            int[] pop = queue.remove();
+
+            if (pop[0] == activist.position_x && pop[1] == activist.position_y) {
+                break;
+            }
+
+            for (int i = 0; i < 4; i++) {
+                int new_x = pop[0] + direction_x[i];
+                int new_y = pop[1] + direction_y[i];
+                if (gameboard.iswalkable(new_x, new_y) && !visited[new_x][new_y]) {
+                    queue.add(new int[] { new_x, new_y });
+                }
+            }
+
+            visited[pop[0]][pop[1]] = true;
+        } while (!queue.isEmpty());
     }
 }
