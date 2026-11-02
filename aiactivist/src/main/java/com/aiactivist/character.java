@@ -81,7 +81,7 @@ class maincharacter extends character {
  * 
  * Represents enemie (CEO's) of the game
  */
-class enemie extends character {
+class enemies extends character {
     private String name;
 
     /**
