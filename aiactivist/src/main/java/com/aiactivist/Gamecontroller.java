@@ -1,0 +1,93 @@
+package com.aiactivist;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timline;
+import javafx.scence.input.KeyCode;
+import javafx.util.Duration;
+
+//Runs the game loops
+public class GameController {
+
+    private static final int TICK_MS = 250;     //time between ticks
+    private static final int BONUS_POINTS = 20;
+    private static final int BONUS_DURATION_TICKS = 20;   // how long a shield stays
+    private static final double BONUS_SPAWN_CHANCE = 0.03;
+
+    private Board board;
+    private Maincharacter mainCharacter;
+    private GameState state;
+    private int elapsedSeconds;
+    private final GameView view;
+
+    private final Timeline timer;
+    private final Random random = new Random();
+    private int tickCount;
+    private Direction pendingDirection;  // key pressed since the last tick
+    private BonusReward activeBonus;     // shield on the board or null
+    private Position activeBonusPosition;
+
+    public class GameController(GameView view) {
+        this.view = view;
+        timer = neew Timeline(new KeyFrame(Duration.millis(TICK_MS), e -> update()))
+        timer.setCycleCount(Animation.INDEFINITE);
+    }
+
+    //loads the map, puts the activist on the starting cell and starts the ticking
+    public void startGame() {
+        timer.stop();
+        board = new Board();
+        mainCharacter = new Maincharacter(board.getStartPosition());
+        state = GameState.RUNNING;
+        elapsedSeconds = 0;
+        tickCount = 0;
+        pendingDirection = null;
+        activeBonus = null;
+        activeBonusPosition = null;
+        view.render(board, mainCharacter, elapsedSeconds);
+        timer.play();
+    }
+
+    //one game tick: player move, enemies move, bonus updates and win or lose check
+    public void update() {
+        if (state != GameState.RUNNING) {
+            return;
+        }
+        tickCount++;
+        elapsedSeconds = (tickCount * TICK_MS) / 1000;
+
+        //player moves at most one cell per tick
+        if (pendingDirection != null) {
+            boolean moved = mainCharacter.move(pendingDirection, board);
+            pendingDirection = null;
+            if (moved) {
+                handleCellContents();
+            }
+        }
+        if (isCaughtByEnemy()) {
+            endGame(GameState.LOST);
+            return;
+        }
+
+        // enemies move every tick, even if the player didn't
+        for (MovingEnemy enemy : board.getEnemies()) {
+            enemy.uptade(board, mainCharacter);
+        }
+        if (isCaughtByEnemy()) {
+            endGame(GameState.LOST);
+            return;
+        }
+
+        updateBonus();
+        spawnBonus();
+        checkGameStatus();
+
+        if (state == GameState.RUNNING) {
+            view.render(board, mainCharacter, elapsedSeconds);
+        }
+    }
+
+}
