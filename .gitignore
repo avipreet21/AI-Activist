@@ -24,6 +24,7 @@ replay_pid*
 # =========================
 aiactivist/target/
 aiactivist/.mvn/timing.properties
+.mvn/
 
 # =========================
 # VS Code
