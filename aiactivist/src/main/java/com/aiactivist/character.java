@@ -101,6 +101,7 @@ class enemie extends character {
         int[] direction_y = { -1, 1, 0, 0 };
 
         queue.add(new int[] { position_x, position_y });
+        visited[position_y][position_x] = true;
 
         do {
             int[] pop = queue.remove();
@@ -130,7 +131,7 @@ class enemie extends character {
                 return;
             }
 
-            if (previous[0] == activist.position_x && previous[1] == activist.position_y) {
+            if (previous[0] == position_x && previous[1] == position_y) {
                 break;
             }
 
