@@ -1,0 +1,137 @@
+package com.aiactivist;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Represents the game board.
+ * Manages cells, walls, starting position, exit,
+ * and the list of enemies.
+ */
+public class Board {
+
+    public static final int ROWS = 16;
+    public static final int COLS = 22;
+
+    private Cell[][] cells;
+    private List<MovingEnemy> enemies;
+    private int requiredRegularRewards;
+
+    private Position startPosition;
+    private Position exitPosition;
+
+    /**
+     * Creates and initializes the game board.
+     */
+    public Board() {
+        cells = new Cell[ROWS][COLS];
+        enemies = new ArrayList<>();
+        requiredRegularRewards = 0;
+
+        initializeBoard();
+    }
+
+    /**
+     * Initializes all cells and sets up the map.
+     */
+    private void initializeBoard() {
+
+        // Create empty cells
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                cells[row][col] = new Cell();
+            }
+        }
+
+        // Create boundary walls
+        for (int row = 0; row < ROWS; row++) {
+            cells[row][0].setWall(true);
+            cells[row][COLS - 1].setWall(true);
+        }
+
+        for (int col = 0; col < COLS; col++) {
+            cells[0][col].setWall(true);
+            cells[ROWS - 1][col].setWall(true);
+        }
+
+        // Create some internal walls
+        for (int col = 3; col <= 10; col++) {
+            cells[4][col].setWall(true);
+        }
+
+        for (int col = 12; col <= 20; col++) {
+            cells[9][col].setWall(true);
+        }
+
+        for (int row = 6; row <= 8; row++) {
+            cells[row][8].setWall(true);
+        }
+
+        // Set player starting position
+        startPosition = new Position(1, 1);
+        getCell(startPosition).setStart(true);
+
+        // Set exit position
+        exitPosition = new Position(ROWS - 2, COLS - 2);
+        getCell(exitPosition).setExit(true);
+    }
+
+    /**
+     * Returns the cell at the specified position.
+     *
+     * @param pos the position to look up
+     * @return the cell, or null if outside the board
+     */
+    public Cell getCell(Position pos) {
+        if (pos == null) {
+            return null;
+        }
+
+        int row = pos.getRow();
+        int col = pos.getCol();
+
+        if (row < 0 || row >= ROWS ||
+            col < 0 || col >= COLS) {
+            return null;
+        }
+
+        return cells[row][col];
+    }
+
+    /**
+     * Checks whether a position is walkable.
+     *
+     * @param pos the position to check
+     * @return true if the position is inside
+     *         the board and is not a wall
+     */
+    public boolean isWalkable(Position pos) {
+        Cell cell = getCell(pos);
+
+        return cell != null && cell.isWalkable();
+    }
+
+    public Position getStartPosition() {
+        return startPosition;
+    }
+
+    public Position getExitPosition() {
+        return exitPosition;
+    }
+
+    public List<MovingEnemy> getEnemies() {
+        return enemies;
+    }
+
+    public int getRequiredRegularRewards() {
+        return requiredRegularRewards;
+    }
+
+    public int getRows() {
+        return ROWS;
+    }
+
+    public int getCols() {
+        return COLS;
+    }
+}

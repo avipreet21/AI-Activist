@@ -4,16 +4,39 @@ package com.aiactivist;
  * 
  * Represents position of player and enemies
  */
-public class position {
+public class Position {
     private int row;
     private int col;
+
+    public Position() {
+        this(0, 0);
+    }
+
+    /**
+    * Creates a position with the specified coordinates.
+    *
+    * @param row the row coordinate
+    * @param col the column coordinate
+    */
+    public Position(int row, int col) {
+        this.row = row;
+        this.col = col;
+    }
 
     // getters for row and col
     public int get_row() {
         return row;
     }
 
+    public int getRow() {
+        return row;
+    }
+
     public int get_col() {
+        return col;
+    }
+
+    public int getCol() {
         return col;
     }
 
