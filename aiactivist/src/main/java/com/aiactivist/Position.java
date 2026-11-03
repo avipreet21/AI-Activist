@@ -8,7 +8,7 @@ public class Position {
     private int row;
     private int col;
 
-    public(position){
+    public Position(){
         this(0,0);
     }
     
