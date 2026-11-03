@@ -8,6 +8,10 @@ public class Position {
     private int row;
     private int col;
 
+    public(position){
+        this(0,0);
+    }
+    
     /**
     * Creates a position with the specified coordinates.
     *
