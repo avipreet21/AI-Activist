@@ -7,6 +7,11 @@ package com.aiactivist;
 class MovingEnemy extends MovingCharacter {
     private String name;
 
+    public MovingEnemy(string name, Position pos){
+        super(pos);
+        this.name = name;
+    }
+
     /**
      * overrides move from parent class(character)
      * 
