@@ -57,7 +57,7 @@ class MovingEnemy extends MovingCharacter {
             }
         } while (!queue.isEmpty());
         // activist position is the target.
-        int[] target = { activist.position_x, activist.position_y };
+        int[] target = { activist.pos.getCol(), activist.pos.getRow() };
 
         while (true) {
             int[] previous = parent.get(target[0] + "," + target[1]);
@@ -67,7 +67,7 @@ class MovingEnemy extends MovingCharacter {
             }
 
             // matched enemie position
-            if (previous[0] == position_x && previous[1] == position_y) {
+            if (previous[0] == pos.getCol() && previous[1] == pos.getRow()) {
                 break;
             }
 
@@ -75,7 +75,7 @@ class MovingEnemy extends MovingCharacter {
         }
 
         // move one step
-        position_x = target[0];
-        position_y = target[1];
+        pos.setCol(target[0]);
+        pos.setRow(target[1]);
     }
 }
