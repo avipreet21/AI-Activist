@@ -8,10 +8,6 @@ public class Position {
     private int row;
     private int col;
 
-    public Position() {
-        this(0, 0);
-    }
-
     /**
     * Creates a position with the specified coordinates.
     *
@@ -24,16 +20,9 @@ public class Position {
     }
 
     // getters for row and col
-    public int get_row() {
-        return row;
-    }
 
     public int getRow() {
         return row;
-    }
-
-    public int get_col() {
-        return col;
     }
 
     public int getCol() {
@@ -41,27 +30,27 @@ public class Position {
     }
 
     // setters for row and col
-    public void set_row(int row) {
+    public void setRow(int row) {
         this.row = row;
     }
 
-    public void set_col(int col) {
+    public void setCol(int col) {
         this.col = col;
     }
 
-    public void move_right() {
+    public void moveRight() {
         col++;
     }
 
-    public void move_left() {
+    public void moveLeft() {
         col--;
     }
 
-    public void move_up() {
+    public void moveUp() {
         row--;
     }
 
-    public void move_down() {
+    public void moveDown() {
         row++;
     }
 }
