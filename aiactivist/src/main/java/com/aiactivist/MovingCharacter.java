@@ -11,9 +11,9 @@ import java.util.HashMap;
  */
 
 public abstract class MovingCharacter {
-    protected position pos;
+    protected Position pos;
     
-    public MovingCharacter(position pos){
+    public MovingCharacter(Position pos){
         this.pos = pos;
     }
 
@@ -23,30 +23,34 @@ public abstract class MovingCharacter {
      * @param direction four types of direction up, down, left and right
      * @param gameboard 2D grid build by class board
      */
-    public void move(String direction, Board gameboard) {
+    public boolean move(Direction direction, Board gameboard) {
         switch (direction) {
-            case "up":
-                if (pos.getRow() > 0 && gameboard.iswalkable(pos.getCol(), pos.getRow() - 1)) {
+            case UP:
+                if (gameboard.isWalkable(new Position(pos.getRow() - 1, pos.getCol()))) {
                     pos.moveUp();
+                    return true;
                 }
                 break;
-            case "down":
-                if (pos.getRow() < gameboard.ROWS -1 && gameboard.iswalkable(pos.getCol(), pos.getRow() + 1)) {
+            case DOWN:
+                if (gameboard.isWalkable(new Position(pos.getRow() + 1, pos.getCol()))) {
                     pos.moveDown();
-                    ;
+                    return true;
                 }
                 break;
-            case "left":
-                if (pos.getCol() > 0 && gameboard.iswalkable(pos.getCol() - 1, pos.getRow())) {
+            case LEFT:
+                if (gameboard.isWalkable(new Position(pos.getRow(), pos.getCol() - 1))) {
                     pos.moveLeft();
+                    return true;
                 }
                 break;
-            case "right":
-                if (pos.getCol() < gameboard.COLS && gameboard.iswalkable(pos.getCol() + 1, pos.getRow())) {
+            case RIGHT:
+                if (gameboard.isWalkable(new Position(pos.getRow(), pos.getCol() + 1))) {
                     pos.moveRight();
+                    return true;
                 }
                 break;
         }
+        return false;
     }
 }
 
