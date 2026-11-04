@@ -35,6 +35,7 @@ class MainCharacter extends MovingCharacter {
     /**
      * getter for total rewards collected,
      */
-    public get_total_collectedRewards(){
+    public int get_total_collectedRewards() {
         return total_rewards_collected;
     }
+}
