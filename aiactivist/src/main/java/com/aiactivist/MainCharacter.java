@@ -7,7 +7,7 @@ class MainCharacter extends MovingCharacter {
     private int score= 0;
     private int total_rewards_collected= 0;
 
-    public MainCharacter(position pos){
+    public MainCharacter(Position pos){
         super(pos);
     }
 
