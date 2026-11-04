@@ -18,7 +18,7 @@ public class GameController {
     private static final double BONUS_SPAWN_CHANCE = 0.03;
 
     private Board board;
-    private Maincharacter mainCharacter;
+    private MainCharacter mainCharacter;
     private GameState state;
     private int elapsedSeconds;
     private final GameView view;
