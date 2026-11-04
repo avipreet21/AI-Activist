@@ -30,9 +30,9 @@ public class GameController {
     private BonusReward activeBonus;     // shield on the board or null
     private Position activeBonusPosition;
 
-    public class GameController(GameView view) {
+    public GameController(GameView view) {
         this.view = view;
-        timer = neew Timeline(new KeyFrame(Duration.millis(TICK_MS), e -> update()))
+        timer = new Timeline(new KeyFrame(Duration.millis(TICK_MS), e -> update()));
         timer.setCycleCount(Animation.INDEFINITE);
     }
 
@@ -40,7 +40,7 @@ public class GameController {
     public void startGame() {
         timer.stop();
         board = new Board();
-        mainCharacter = new Maincharacter(board.getStartPosition());
+        mainCharacter = new MainCharacter(board.getStartPosition());
         state = GameState.RUNNING;
         elapsedSeconds = 0;
         tickCount = 0;
@@ -74,7 +74,7 @@ public class GameController {
 
         // enemies move every tick, even if the player didn't
         for (MovingEnemy enemy : board.getEnemies()) {
-            enemy.uptade(board, mainCharacter);
+            enemy.update(board, mainCharacter);
         }
         if (isCaughtByEnemy()) {
             endGame(GameState.LOST);
