@@ -1,5 +1,10 @@
 package com.aiactivist;
 
+import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.Map;
+import java.util.HashMap;
+
 /**
  * 
  * Represents enemie (CEO's) of the game
@@ -19,7 +24,7 @@ class MovingEnemy extends MovingCharacter {
      *                  activist
      * @param gameboard 2D grid build by class board
      */
-    public void update(character activist, board gameboard) {
+    public void update(Character activist, Board gameboard) {
         // Queue and visited for implementing breadth first search
         Queue<int[]> queue = new ArrayDeque<>();
         boolean[][] visited = new boolean[gameboard.ROWS][gameboard.COLS];
@@ -33,7 +38,7 @@ class MovingEnemy extends MovingCharacter {
 
         // adding enemie position to queue and visited first
         queue.add(new int[] { pos.getCol(), pos.getRow() });
-        visited[pos.getRow][pos.getCol()] = true;
+        visited[pos.getRow()][pos.getCol()] = true;
 
         // implementing bredth first search
         do {
@@ -46,7 +51,7 @@ class MovingEnemy extends MovingCharacter {
             for (int i = 0; i < 4; i++) {
                 int new_x = pop[0] + direction_x[i];
                 int new_y = pop[1] + direction_y[i];
-                if (gameboard.iswalkable(new_x, new_y) && !visited[new_y][new_x]) {
+                if (gameboard.isWalkable(new_x, new_y) && !visited[new_y][new_x]) {
                     queue.add(new int[] { new_x, new_y });
                     visited[new_y][new_x] = true;
 
