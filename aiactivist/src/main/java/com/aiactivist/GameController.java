@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Random;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
-import javafx.animation.Timline;
-import javafx.scence.input.KeyCode;
+import javafx.animation.Timeline;
+import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 
 //Runs the game loops
