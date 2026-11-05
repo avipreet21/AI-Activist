@@ -24,7 +24,7 @@ class MovingEnemy extends MovingCharacter {
      *                  activist
      * @param gameboard 2D grid build by class board
      */
-    public void update(Character activist, Board gameboard) {
+    public void update(Board gameboard, MainCharacter activist) {
         // Queue and visited for implementing breadth first search
         Queue<int[]> queue = new ArrayDeque<>();
         boolean[][] visited = new boolean[gameboard.ROWS][gameboard.COLS];
@@ -44,14 +44,14 @@ class MovingEnemy extends MovingCharacter {
         do {
             int[] pop = queue.remove();
             // if next element out of queue is equal to the poisiton of activist then break.
-            if (pop[0] == activist.pos.getCol() && pop[1] == activist.pos) {
+            if (pop[0] == activist.pos.getCol() && pop[1] == activist.pos.getRow()) {
                 break;
             }
             // get four neigbour and check if they are not visited and legal move
             for (int i = 0; i < 4; i++) {
                 int new_x = pop[0] + direction_x[i];
                 int new_y = pop[1] + direction_y[i];
-                if (gameboard.isWalkable(new_x, new_y) && !visited[new_y][new_x]) {
+                if (gameboard.isWalkable(new Position(new_x, new_y)) && !visited[new_y][new_x]) {
                     queue.add(new int[] { new_x, new_y });
                     visited[new_y][new_x] = true;
 
