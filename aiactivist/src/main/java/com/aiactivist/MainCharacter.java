@@ -5,7 +5,7 @@ package com.aiactivist;
  */
 class MainCharacter extends MovingCharacter {
     private int score= 0;
-    private int total_rewards_collected= 0;
+    private int totalRewardsCollected = 0;
 
     public MainCharacter(Position pos){
         super(pos);
@@ -14,28 +14,29 @@ class MainCharacter extends MovingCharacter {
     /**
      * if player collects petition, player gets 10 points.
      */
-    public void collectRewards() {
-        score = score + 10;
-        total_rewards_collected++;
+    public void collectRegularReward(RegularReward reward) {
+        score = score + reward.getPoints();
+        totalRewardsCollected++;
     }
 
     /**
      * if player collects shield, player gets 20 points.
      */
-    public void collectedBonus() {
-        score = score + 20;
+    public void collectBonusReward(BonusReward reward) {
+        score = score + reward.getPoints();
     }
 
     /**
      * if player collects shield, 20 p oints debucts from score.
      */
-    public void takePenalty() {
-        score = score - 20;
+    public void takePenalty(Punishment punishment) {
+        score = score - punishment.getPenalty();
     }
     /**
      * getter for total rewards collected,
      */
     public int get_total_collectedRewards() {
-        return total_rewards_collected;
+        return totalRewardsCollected;
     }
+
 }
