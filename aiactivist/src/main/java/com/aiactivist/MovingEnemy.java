@@ -18,6 +18,15 @@ class MovingEnemy extends MovingCharacter {
     }
 
     /**
+     * gets the name of this enemy
+     * 
+     * @return the name of this enemy
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
      * overrides move from parent class(character)
      * 
      * @param activist  instance of character(activist) to get access to positon of
@@ -82,9 +91,5 @@ class MovingEnemy extends MovingCharacter {
         // move one step
         pos.setCol(target[0]);
         pos.setRow(target[1]);
-    }
-
-    public String getName() {
-        return name;
     }
 }
