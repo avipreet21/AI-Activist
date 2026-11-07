@@ -1,15 +1,9 @@
 package com.aiactivist;
 
-import java.util.Queue;
-import java.util.ArrayDeque;
-import java.util.Map;
-import java.util.HashMap;
-
 /**
  * 
  * Represents Characters such as hero(activist) and enemies(CEOs).
  */
-
 public abstract class MovingCharacter {
     protected Position pos;
     
