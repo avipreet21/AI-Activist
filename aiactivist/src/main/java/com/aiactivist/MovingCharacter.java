@@ -53,4 +53,3 @@ public abstract class MovingCharacter {
         return false;
     }
 }
-

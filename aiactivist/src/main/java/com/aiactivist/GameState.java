@@ -3,10 +3,9 @@ package com.aiactivist;
 /**
  * The possible states of the game
  */
-
 public enum GameState {
     /** The game is being played and ticks are advancing */
-     RUNNING,
+    RUNNING,
 
     /** The player paused the game */
     PAUSED,

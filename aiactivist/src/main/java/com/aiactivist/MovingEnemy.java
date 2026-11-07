@@ -27,7 +27,7 @@ class MovingEnemy extends MovingCharacter {
     public void update(Board gameboard, MainCharacter activist) {
         // Queue and visited for implementing breadth first search
         Queue<int[]> queue = new ArrayDeque<>();
-        boolean[][] visited = new boolean[gameboard.ROWS][gameboard.COLS];
+        boolean[][] visited = new boolean[Board.ROWS][Board.COLS];
 
         // To keep track of parents of new visited cells to reverse transverse the path.
         Map<String, int[]> parent = new HashMap<>();
@@ -82,5 +82,9 @@ class MovingEnemy extends MovingCharacter {
         // move one step
         pos.setCol(target[0]);
         pos.setRow(target[1]);
+    }
+
+    public String getName() {
+        return name;
     }
 }
