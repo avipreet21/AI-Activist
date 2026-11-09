@@ -84,6 +84,7 @@ public class GameView {
 
 
         // Draw player, enemy, and exit
+    
     }
 
     public void showGameResult(GameState state, MainCharacter mainCharacter, 

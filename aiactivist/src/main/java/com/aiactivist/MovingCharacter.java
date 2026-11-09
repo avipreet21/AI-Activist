@@ -46,4 +46,13 @@ public abstract class MovingCharacter {
         }
         return false;
     }
+
+    /**
+     * returns the current position of this player
+     * 
+     * @return the current position of this player
+     */
+    public Position getPosition() {
+        return pos;
+    }
 }
