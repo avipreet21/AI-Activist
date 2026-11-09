@@ -5,7 +5,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 public class GameView {
-    // Default pixel 
+    // Default pixel size
     private static final int TILE_SIZE = 32;
     private Canvas canvas;
     private GraphicsContext gc;
@@ -16,7 +16,7 @@ public class GameView {
     
     private Image sundarImage;
     private Image elonImage;
-    private Image sameImage;
+    private Image samImage;
     private Image darioImage;
 
     private Image petitionImage;
@@ -29,6 +29,20 @@ public class GameView {
         int width = Board.COLS * TILE_SIZE;
         canvas = new Canvas(width, height);
         gc = canvas.getGraphicsContext2D();
+
+        wallImage = new Image(getClass().getResourceAsStream("/images/wall.png"));
+        floorImage = new Image(getClass().getResourceAsStream("/images/floor.png"));
+        playerImage = new Image(getClass().getResourceAsStream("/images/player.png"));
+
+        sundarImage = new Image(getClass().getResourceAsStream("/images/sundar.png"));
+        elonImage = new Image(getClass().getResourceAsStream("/images/elon.png"));
+        samImage = new Image(getClass().getResourceAsStream("/images/sam.png"));  
+        darioImage = new Image(getClass().getResourceAsStream("/images/dario.png"));
+
+        petitionImage = new Image(getClass().getResourceAsStream("/images/petition.png"));
+        bonusPetitionImage = new Image(getClass().getResourceAsStream("/images/bonuspetition.png"));
+        chipImage = new Image(getClass().getResourceAsStream("/images/chip.png"));  
+        exitImage = new Image(getClass().getResourceAsStream("/images/exit.png"));
     }
 
 
