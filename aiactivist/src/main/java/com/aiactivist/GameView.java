@@ -10,6 +10,20 @@ public class GameView {
     private Canvas canvas;
     private GraphicsContext gc;
 
+    private Image wallImage;
+    private Image floorImage;
+    private Image playerImage;
+    
+    private Image sundarImage;
+    private Image elonImage;
+    private Image sameImage;
+    private Image darioImage;
+
+    private Image petitionImage;
+    private Image bonusPetitionImage;
+    private Image chipImage;
+    private Image exitImage;
+
     public GameView() {
         int height = Board.ROWS * TILE_SIZE;
         int width = Board.COLS * TILE_SIZE;
