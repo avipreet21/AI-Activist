@@ -47,7 +47,7 @@ public class GameController {
         // pendingDirection = null;
         // activeBonus = null;
         // activeBonusPosition = null;
-        view.render(board, mainCharacter, elapsedSeconds);
+        view.render(board, mainCharacter);
         timer.play();
     }
 
@@ -86,7 +86,7 @@ public class GameController {
         checkGameStatus();
 
         if (state == GameState.RUNNING) {
-            view.render(board, mainCharacter, elapsedSeconds);
+            view.render(board, mainCharacter);
         }
     }
 

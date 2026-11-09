@@ -46,9 +46,26 @@ public class GameView {
     }
 
 
-    public void render(Board board, MainCharacter mainCharacter, 
-        int elapsedSeconds) {
+    public void render(Board board, MainCharacter mainCharacter) {
+        
+        // Creates the maze
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                Cell cell = board.getCell(new Position(row, col));
 
+                // Each cell is 32 by 32, we need to calculate where to draw
+                int x = col * TILE_SIZE;
+                int y = row * TILE_SIZE;
+
+                if (cell.isWall()) {
+                    gc.drawImage(wallImage, x, y, TILE_SIZE, TILE_SIZE);
+                } else {
+                    gc.drawImage(floorImage, x, y, TILE_SIZE, TILE_SIZE);
+                }
+            }
+        }
+
+        // Add rewards, enemies, player, punishments.
     }
 
     public void showGameResult(GameState state, MainCharacter mainCharacter, 
