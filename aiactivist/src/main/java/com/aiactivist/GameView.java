@@ -83,8 +83,16 @@ public class GameView {
         }
 
 
-        // Draw player, enemy, and exit
-    
+        // Draw player
+        Position playerPos = mainCharacter.getPosition();
+        int x = playerPos.getCol() * TILE_SIZE;
+        int y = playerPos.getRow() * TILE_SIZE;
+        gc.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE);
+
+        // Draw Enemy
+
+
+        // Draw Exit
     }
 
     public void showGameResult(GameState state, MainCharacter mainCharacter, 
