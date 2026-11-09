@@ -65,7 +65,25 @@ public class GameView {
             }
         }
 
-        // Add rewards, enemies, player, punishments.
+        // Add rewards and punishments.
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                Cell cell = board.getCell(new Position(row, col));
+                int x = col * TILE_SIZE;
+                int y = row * TILE_SIZE;
+
+                if (cell.getPunishment() != null) {
+                    gc.drawImage(chipImage, x, y, TILE_SIZE, TILE_SIZE);
+                } else if (cell.getReward() instanceof RegularReward) {
+                    gc.drawImage(petitionImage, x, y, TILE_SIZE, TILE_SIZE);
+                } else if (cell.getReward() instanceof BonusReward) {
+                    gc.drawImage(bonusPetitionImage, x, y, TILE_SIZE, TILE_SIZE);
+                }
+            }
+        }
+
+
+        // Draw player, enemy, and exit
     }
 
     public void showGameResult(GameState state, MainCharacter mainCharacter, 
