@@ -1,4 +1,5 @@
 package com.aiactivist;
+
 /**
  * 
  * Represents activist(main character) of the game

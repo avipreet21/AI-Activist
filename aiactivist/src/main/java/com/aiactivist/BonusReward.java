@@ -1,8 +1,9 @@
 package com.aiactivist;
 
-/*
-Represents a bonus reward that awards points to the player
-*/
+/**
+ * 
+ * Represents a bonus reward that awards points to the player
+ */
 public class BonusReward extends Reward {
     // Will be adjusted
     private int remainingTicks;

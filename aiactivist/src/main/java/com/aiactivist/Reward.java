@@ -1,8 +1,9 @@
 package com.aiactivist;
 
-/*
-Represents a reward that awards points to the player
-*/
+/**
+ * 
+ * Represents a reward that awards points to the player
+ */
 public abstract class Reward {
     protected int points;
 

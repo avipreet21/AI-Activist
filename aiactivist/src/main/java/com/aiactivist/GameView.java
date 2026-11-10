@@ -4,7 +4,12 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+/**
+ * 
+ * Represents the visual display of the maze
+ */
 public class GameView {
+
     // Default pixel size
     private static final int TILE_SIZE = 32;
     private Canvas canvas;
@@ -45,9 +50,14 @@ public class GameView {
         exitImage = new Image(getClass().getResourceAsStream("/images/exit.png"));
     }
 
-
+    /**
+     * displays the board by displaying all components of the maze onto this
+     * canvas
+     * 
+     * @param board contains all the necessary information to display this maze
+     * @param mainCharacter the player character
+     */
     public void render(Board board, MainCharacter mainCharacter) {
-       
         // Creates the maze
         for (int row = 0; row < board.getRows(); row++) {
             for (int col = 0; col < board.getCols(); col++) {
@@ -113,6 +123,11 @@ public class GameView {
         gc.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE);
     }
 
+    /**
+     * returns the current canvas
+     * 
+     * @return the current canvas
+     */
     public Canvas getCanvas() {
         return canvas;
     }

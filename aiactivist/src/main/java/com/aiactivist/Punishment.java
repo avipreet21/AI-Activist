@@ -1,8 +1,9 @@
 package com.aiactivist;
 
-/*
-Represents a punishment that reduces the player's points
-*/
+/**
+ * 
+ * Represents a punishment that reduces the player's points
+ */
 public class Punishment {
     private int penalty = 20;
 
