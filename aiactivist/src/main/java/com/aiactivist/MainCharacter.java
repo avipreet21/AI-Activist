@@ -46,5 +46,4 @@ class MainCharacter extends MovingCharacter {
     public int getScore() {
         return score;
     }
-    
 }

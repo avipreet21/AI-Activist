@@ -1,6 +1,7 @@
 package com.aiactivist;
 
 /**
+ * 
  * The possible states of the game
  */
 public enum GameState {

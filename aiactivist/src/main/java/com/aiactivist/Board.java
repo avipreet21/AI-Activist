@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * 
  * Represents the game board.
  * Manages cells, walls, starting position, exit,
  * and the list of enemies.

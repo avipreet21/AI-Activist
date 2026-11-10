@@ -1,12 +1,12 @@
 package com.aiactivist;
 
 /**
+ * 
  * Represents a single cell on the game board.
  * A cell can contain a wall, exit, reward, punishment,
  * or the player's starting position.
  */
 public class Cell {
-
     private boolean wall;
     private boolean exit;
     private Reward reward;

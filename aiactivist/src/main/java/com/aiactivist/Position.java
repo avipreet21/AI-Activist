@@ -12,28 +12,29 @@ public class Position {
         this(0,0);
     }
     
-    /**
-    * Creates a position with the specified coordinates.
-    *
-    * @param row the row coordinate
-    * @param col the column coordinate
-    */
     public Position(int row, int col) {
         this.row = row;
         this.col = col;
     }
 
-    // getters for row and col
-
+    /**
+     * returns this row
+     * 
+     * @return this row
+     */
     public int getRow() {
         return row;
     }
 
+    /**
+     * returns this col
+     * 
+     * @return this col
+     */
     public int getCol() {
         return col;
     }
 
-    // setters for row and col
     public void setRow(int row) {
         this.row = row;
     }
