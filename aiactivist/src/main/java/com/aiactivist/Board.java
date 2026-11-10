@@ -33,7 +33,7 @@ public class Board {
         // Creates four moving enemies
         enemies.add(new MovingEnemy("Sundar Pichai", new Position(7,15)));
         enemies.add(new MovingEnemy("Elon Musk", new Position(3,12)));
-        enemies.add(new MovingEnemy("Sam Altman", new Position(2,3)));
+        enemies.add(new MovingEnemy("Sam Altman", new Position(10,18)));
         enemies.add(new MovingEnemy("Dario Amodei", new Position(12,8)));
     }
 
@@ -71,6 +71,46 @@ public class Board {
 
         for (int row = 6; row <= 8; row++) {
             cells[row][8].setWall(true);
+        }
+
+        // Left side vertical wall
+        for (int row = 7; row <= 11; row++) {
+            cells[row][4].setWall(true);
+        }
+
+        // Lower middle horizontal wall
+        for (int col = 7; col <= 11; col++) {
+            cells[11][col].setWall(true);
+        }
+
+        // Lower left vertical wall
+        for (int row = 12; row <= 13; row++) {
+            cells[row][3].setWall(true);
+        }
+
+        // Lower right horizontal wall
+        for (int col = 11; col <= 16; col++) {
+            cells[13][col].setWall(true);
+        }
+
+        // Top right horizontal wall
+        for (int col = 16; col <= 18; col++) {
+            cells[2][col].setWall(true);
+        }
+
+        // Right side vertical wall
+        for (int row = 4; row <= 5; row++) {
+            cells[row][20].setWall(true);
+        }
+
+        // Upper right wall
+        for (int col = 17; col <= 19; col++) {
+            cells[7][col].setWall(true);
+        }
+
+        // Middle right wall
+        for (int col = 11; col <= 13; col++) {
+            cells[5][col].setWall(true);
         }
 
         // Set player starting position
