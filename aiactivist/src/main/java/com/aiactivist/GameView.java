@@ -47,7 +47,7 @@ public class GameView {
 
 
     public void render(Board board, MainCharacter mainCharacter) {
-        
+       
         // Creates the maze
         for (int row = 0; row < board.getRows(); row++) {
             for (int col = 0; col < board.getCols(); col++) {
@@ -82,21 +82,39 @@ public class GameView {
             }
         }
 
+        // Draw Exit
+        Position exitPosition = board.getExitPosition();
+        int x = exitPosition.getCol() * TILE_SIZE;
+        int y = exitPosition.getRow() * TILE_SIZE;
+        gc.drawImage(exitImage, x, y, TILE_SIZE, TILE_SIZE);
+
+        // Draw Enemy
+        for (MovingEnemy enemy : board.getEnemies()) {
+            Position position = enemy.getPosition();
+            x = position.getCol() * TILE_SIZE;
+            y = position.getRow() * TILE_SIZE;
+
+            // Different types of enemies
+            if (enemy.getName().equals("Sundar Pichai")) {
+                gc.drawImage(sundarImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else if (enemy.getName().equals("Elon Musk")) {
+                gc.drawImage(elonImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else if (enemy.getName().equals("Sam Altman")) {
+                gc.drawImage(samImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else {
+                gc.drawImage(darioImage, x, y, TILE_SIZE, TILE_SIZE);
+            }
+        }
 
         // Draw player
         Position playerPos = mainCharacter.getPosition();
-        int x = playerPos.getCol() * TILE_SIZE;
-        int y = playerPos.getRow() * TILE_SIZE;
+        x = playerPos.getCol() * TILE_SIZE;
+        y = playerPos.getRow() * TILE_SIZE;
         gc.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE);
-
-        // Draw Enemy
-
-
-        // Draw Exit
     }
 
     public void showGameResult(GameState state, MainCharacter mainCharacter, 
         int elapsedSeconds) {
-
+            
     }
 }

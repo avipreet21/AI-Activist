@@ -29,6 +29,12 @@ public class Board {
         requiredRegularRewards = 0;
 
         initializeBoard();
+
+        // Creates four moving enemies
+        enemies.add(new MovingEnemy("Sundar Pichai", new Position(7,15)));
+        enemies.add(new MovingEnemy("Elon Musk", new Position(3,12)));
+        enemies.add(new MovingEnemy("Sam Altman", new Position(2,3)));
+        enemies.add(new MovingEnemy("Dario Amodei", new Position(12,8)));
     }
 
     /**
