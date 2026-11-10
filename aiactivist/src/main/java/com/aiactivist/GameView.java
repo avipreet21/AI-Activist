@@ -113,6 +113,10 @@ public class GameView {
         gc.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE);
     }
 
+    public Canvas getCanvas() {
+        return canvas;
+    }
+
     public void showGameResult(GameState state, MainCharacter mainCharacter, 
         int elapsedSeconds) {
             
