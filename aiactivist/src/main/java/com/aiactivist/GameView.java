@@ -1,8 +1,23 @@
 package com.aiactivist;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.Group;
+import javafx.scene.layout.Pane;
+import javafx.scene.transform.Scale;
+import javafx.scene.layout.GridPane;
 
 /**
  * 
@@ -14,6 +29,16 @@ public class GameView {
     private static final int TILE_SIZE = 32;
     private Canvas canvas;
     private GraphicsContext gc;
+
+    // Main UI layout
+    private BorderPane root;
+    // Game statistics
+    private Label scoreLabel;
+    private Label timerLabel;
+    private Label petitionsLabel;
+
+    // Petition collection progress
+    private ProgressBar petitionsProgress;
 
     private Image wallImage;
     private Image floorImage;
@@ -28,6 +53,8 @@ public class GameView {
     private Image bonusPetitionImage;
     private Image chipImage;
     private Image exitImage;
+
+    private Label petitionCountLabel;
 
     public GameView() {
         int height = Board.ROWS * TILE_SIZE;
@@ -132,8 +159,490 @@ public class GameView {
         return canvas;
     }
 
-    public void showGameResult(GameState state, MainCharacter mainCharacter, 
-        int elapsedSeconds) {
+    /**
+    * Creates and returns the main game UI layout.
+    */
+    public BorderPane showGameStat() {
+        if (root != null) {
+            return root;
+        }
+
+        root = new BorderPane();
+        root.setStyle("-fx-background-color: #08263a;");
+
+        // ===== Top Header =====
+        Label mainTitle = new Label("AI ACTIVIST");
+        mainTitle.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 34px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        Label subtitle = new Label("FIGHT FOR PRIVACY. BUILD PUBLIC SUPPORT.");
+        subtitle.setStyle(
+            "-fx-text-fill: #66d9ff;" +
+            "-fx-font-size: 16px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        VBox titleBox = new VBox(4, mainTitle, subtitle);
+        titleBox.setAlignment(Pos.CENTER_LEFT);
+
+        scoreLabel = new Label("000");
+        timerLabel = new Label("00:00");
+        petitionsLabel = new Label("00 / 10");
+        Label gameStateLabel = new Label("|| PAUSE");
+
+        VBox scoreBox = createStatBox("PUBLIC SUPPORT", scoreLabel);
+        VBox timeBox = createStatBox("TIME", timerLabel);
+        VBox petitionBox = createStatBox("PETITIONS", petitionsLabel);
+        VBox gameBox = createStatBox("GAME", gameStateLabel);
+
+        HBox statBoxes = new HBox(10, scoreBox, timeBox, petitionBox, gameBox);
+        statBoxes.setAlignment(Pos.CENTER_RIGHT);
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox topHeader = new HBox(20, titleBox, spacer, statBoxes);
+        topHeader.setAlignment(Pos.CENTER_LEFT);
+        topHeader.setPadding(new Insets(18, 24, 18, 24));
+        topHeader.setStyle(
+            "-fx-border-color: transparent transparent #1ed6ff transparent;" +
+            "-fx-border-width: 0 0 2 0;"
+        );
+
+        root.setTop(topHeader);
+
+        // ===== Center Maze =====
+        double mazeScale = 1.38;
+
+        // Scale the existing Canvas without modifying render()
+        Group scaledMaze = new Group(canvas);
+        scaledMaze.getTransforms().add(
+            new Scale(mazeScale, mazeScale, 0, 0)
+        );
+
+        // Reserve the correct layout size for the scaled maze
+        double mazeWidth = canvas.getWidth() * mazeScale;
+        double mazeHeight = canvas.getHeight() * mazeScale;
+
+        Pane mazePane = new Pane(scaledMaze);
+        mazePane.setPrefSize(mazeWidth, mazeHeight);
+        mazePane.setMinSize(mazeWidth, mazeHeight);
+        mazePane.setMaxSize(mazeWidth, mazeHeight);
+
+        // Maze border
+        StackPane mazeContainer = new StackPane(mazePane);
+        mazeContainer.setAlignment(Pos.TOP_LEFT);
+        mazeContainer.setPadding(new Insets(8));
+        mazeContainer.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+
+        // ===== Right Panel =====
+        VBox rightPanel = createRightPanel();
+
+        // ===== Main Content Row =====
+        HBox middleRow = new HBox(20, mazeContainer, rightPanel);
+
+        middleRow.setAlignment(Pos.TOP_LEFT);
+        middleRow.setFillHeight(false);
+        middleRow.setPadding(new Insets(20, 24, 10, 24));
+
+        root.setCenter(middleRow);
+
+        // ===== Bottom Characters Panel =====
+        VBox bottomPanel = createCharactersPanel();
+        BorderPane.setMargin(bottomPanel, new Insets(14, 24, 24, 24));
+
+        root.setBottom(bottomPanel);
+
+        return root;
+    }
+
+    private VBox createStatBox(String title, Label valueLabel) {
+        Label titleLabel = new Label(title);
+        titleLabel.setStyle(
+            "-fx-text-fill: #9deaff;" +
+            "-fx-font-size: 11px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        valueLabel.setStyle(
+            "-fx-text-fill: #fff2a8;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        VBox box = new VBox(6, titleLabel, valueLabel);
+        box.setPadding(new Insets(10, 12, 10, 12));
+        box.setMinWidth(120);
+        box.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;" +
+            "-fx-background-color: transparent;"
+        );
+
+        return box;
+    }
+
+    private VBox createRightPanel() {
+        Label missionTitle = createSectionTitle("MISSION BRIEFING");
+        Label missionText = new Label(
+            "Collect every signed petition (+10)\n" +
+            "to build public support.\n\n" +
+            "Avoid executives and AI chips (-20).\n\n" +
+            "Reach the exit after collecting all petitions."
+        );
+        missionText.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
+        missionText.setWrapText(true);
+        missionText.setPrefWidth(335);
+        missionText.setMinHeight(Region.USE_PREF_SIZE);
+
+        Label petitionTitle = createSectionTitle("PETITIONS");
+        petitionCountLabel = new Label("0 OF 10 COLLECTED");
+        petitionCountLabel.setStyle(
+            "-fx-text-fill: #ffe66d;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        petitionsProgress = new ProgressBar(0);
+        petitionsProgress.setPrefWidth(320);
+        petitionsProgress.setPrefHeight(14);
+        petitionsProgress.setMinHeight(14);
+        petitionsProgress.setStyle("-fx-accent: #8fd3ff;");
+
+        Label controlTitle = new Label("MOVE WITH ARROW OR WASD KEYS");
+        controlTitle.setStyle(
+            "-fx-text-fill: #1ed6ff;" +
+            "-fx-font-size: 16px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        HBox controls = new HBox(
+            45,
+            createKeyGrid(false),
+            createKeyGrid(true)
+        );
+
+        controls.setAlignment(Pos.CENTER);
+
+        Label tickInfo = new Label("ONE CELL EACH GAME TICK");
+        tickInfo.setStyle(
+            "-fx-text-fill: #9bb8cc;" +
+            "-fx-font-size: 11px;"
+        );
+
+        VBox controlsSection = new VBox(
+            12, controlTitle, controls, tickInfo
+        );
+
+        controlsSection.setAlignment(Pos.CENTER);
+
+        VBox missionBox = new VBox(
+            12,
+            missionTitle,
+            missionText,
+            petitionTitle,
+            petitionCountLabel,
+            petitionsProgress,
+            controlsSection
+        );
+        missionBox.setPadding(new Insets(18));
+        missionBox.setMinHeight(Region.USE_PREF_SIZE);
+        missionBox.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        Label rewardTitle = createSectionTitle("REWARDS/PUNISHMENT");
+
+        HBox reward1 = createRewardRow(
+            "PETITION", "+10", "#66ffcc", "/images/petition.png"
+        );
+
+        HBox reward2 = createRewardRow(
+            "BONUS PETITION", "+20", "#ffd166", "/images/bonuspetition.png"
+        );
+
+        HBox reward3 = createRewardRow(
+        "AI CHIP", "-20", "#ff4d6d", "/images/chip.png"
+        );
+
+        VBox rewardBox = new VBox(10, rewardTitle, reward1, reward2, reward3);
+        rewardBox.setPadding(new Insets(18));
+        rewardBox.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        VBox rightPanel = new VBox(12, missionBox, rewardBox);
+        rightPanel.setPrefWidth(360);
+        rightPanel.setMinWidth(360);
+
+        return rightPanel;
+    }
+
+    private Label createSectionTitle(String text) {
+        Label label = new Label(text);
+        label.setStyle(
+            "-fx-text-fill: #1ed6ff;" +
+            "-fx-font-size: 18px;" +
+            "-fx-font-weight: bold;"
+        );
+        return label;
+    }
+
+    private HBox createRewardRow(
+        String name,
+        String value,
+        String borderColor,
+        String imagePath) {
+
+        Label nameLabel = new Label(name);
+        nameLabel.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 15px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        Label valueLabel = new Label(value);
+        valueLabel.setStyle(
+            "-fx-text-fill: " + borderColor + ";" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        VBox textBox = new VBox(4, nameLabel, valueLabel);
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        ImageView iconView = createIcon(imagePath, 28);
+
+        HBox row = new HBox(10, textBox, spacer, iconView);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setPadding(new Insets(10));
+        row.setStyle(
+            "-fx-border-color: " + borderColor + ";" +
+            "-fx-border-width: 1.5;" +
+            "-fx-background-color: transparent;"
+        );
+
+        return row;
+    }
+
+    private VBox createCharactersPanel() {
+        Label title = createSectionTitle("CHARACTERS");
+
+        HBox cardRow = new HBox(12,
+            createCharacterCard(
+                "ACTIVIST", "YOU • Player", "#66ffcc", "/images/player.png"
+            ),
+            createCharacterCard(
+                "SUNDAR PICHAI", "ENEMY • Google", "#ffd54f", "/images/sundar.png"
+            ),
+            createCharacterCard(
+                "ELON MUSK", "ENEMY • xAI", "#7dc7ff", "/images/elon.png"
+            ),
+            createCharacterCard(
+                "SAM ALTMAN", "ENEMY • OpenAI", "#d291ff", "/images/sam.png"
+            ),
+            createCharacterCard(
+                "DARIO AMODEI", "ENEMY • Anthropic", "#ffb38a", "/images/dario.png"
+            )
+        );
+
+        VBox panel = new VBox(12, title, cardRow);
+        panel.setPadding(new Insets(16));
+        panel.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        return panel;
+    }
+
+    private HBox createCharacterCard(String name, String role, String borderColor, String imagePath) {
+
+        ImageView iconView = createIcon(imagePath, 44);
+
+        Label nameLabel = new Label(name);
+        nameLabel.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        Label roleLabel = new Label(role);
+        roleLabel.setStyle(
+            "-fx-text-fill: " + borderColor + ";" +
+            "-fx-font-size: 13px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        VBox textBox = new VBox(8, nameLabel, roleLabel);
+        textBox.setAlignment(Pos.CENTER_LEFT);
+
+        HBox card = new HBox(12, iconView, textBox);
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(14));
+        card.setPrefWidth(250);
+        card.setStyle(
+            "-fx-border-color: " + borderColor + ";" +
+            "-fx-border-width: 1.5;" +
+            "-fx-background-color: transparent;"
+        );
+
+        return card;
+    }
+
+    /**
+    * Updates the game statistics displayed in the UI.
+    */
+    public void updateGameStat(int score, int elapsedSeconds, int collected, int required) {
+
+        if (root == null) {
+            return;
+        }
+
+        // Update score
+        scoreLabel.setText(
+            String.format("%03d", score)
+        );
+
+        // Update timer
+        int minutes = elapsedSeconds / 60;
+        int seconds = elapsedSeconds % 60;
+
+        timerLabel.setText(
+            String.format("%02d:%02d", minutes, seconds)
+        );
+
+        // Update top-right petition count
+        petitionsLabel.setText(
+            String.format("%02d / %d", collected, required)
+        );
+
+        // Update right-side petition count
+        petitionCountLabel.setText(
+            collected + " OF " + required + " COLLECTED"
+        );
+
+        // Update progress bar
+        double progress = required > 0
+            ? (double) collected / required
+            : 0;
+
+        petitionsProgress.setProgress(
+            Math.max(0, Math.min(1, progress))
+        );
+    }
+
+
+    private ImageView createIcon(String resourcePath, double size) {
+        Image image = new Image(getClass().getResourceAsStream(resourcePath));
+        ImageView imageView = new ImageView(image);
+
+        imageView.setFitWidth(size);
+        imageView.setFitHeight(size);
+        imageView.setPreserveRatio(true);
+
+        return imageView;
+    }
+
+
+    public void showGameResult(GameState state, MainCharacter mainCharacter, int elapsedSeconds) {
+
+        if (root == null) {
+            return;
+        }
+
+        // Only display the result when the game ends
+        if (state != GameState.WON && state != GameState.LOST) {
+            return;
+        }
+
+        // Result title
+        String resultText = state == GameState.WON
+            ? "YOU WIN!"
+            : "GAME OVER";
+
+        Label resultTitle = new Label(resultText);
+
+        resultTitle.setStyle(
+            "-fx-font-size: 36px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-text-fill: cyan;"
+        );
+
+        // Final score
+        Label finalScore = new Label(
+            "Final Score: " + mainCharacter.getScore()
+        );
+
+        // Final time
+        int minutes = elapsedSeconds / 60;
+        int seconds = elapsedSeconds % 60;
+
+        Label finalTime = new Label(
+            String.format("Time: %02d:%02d", minutes, seconds)
+        );
+
+        finalScore.setStyle("-fx-text-fill: white;");
+        finalTime.setStyle("-fx-text-fill: white;");
+
+        // Result screen layout
+        VBox resultPanel = new VBox(
+            20, resultTitle, finalScore, finalTime
+        );
+
+        resultPanel.setAlignment(Pos.CENTER);
+
+        // Replace the maze with the result screen
+        root.setCenter(resultPanel);
             
+    }
+    
+    private Label createKeyLabel(String text) {
+        Label label = new Label(text);
+        label.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;"
+        );
+        label.setMinWidth(25);
+        label.setAlignment(Pos.CENTER);
+        return label;
+    }
+
+    private GridPane createKeyGrid(boolean wasd) {
+        GridPane grid = new GridPane();
+
+        grid.setHgap(12);
+        grid.setVgap(8);
+        grid.setAlignment(Pos.CENTER);
+
+        if (wasd) {
+            grid.add(createKeyLabel("W"), 1, 0);
+            grid.add(createKeyLabel("A"), 0, 1);
+            grid.add(createKeyLabel("S"), 1, 1);
+            grid.add(createKeyLabel("D"), 2, 1);
+        } else {
+            grid.add(createKeyLabel("↑"), 1, 0);
+            grid.add(createKeyLabel("←"), 0, 1);
+            grid.add(createKeyLabel("↓"), 1, 1);
+            grid.add(createKeyLabel("→"), 2, 1);
+        }
+
+        return grid;
     }
 }
