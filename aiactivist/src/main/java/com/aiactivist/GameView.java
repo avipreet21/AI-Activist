@@ -19,6 +19,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.transform.Scale;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.Button;
+import javafx.scene.control.Labeled;
 
 /**
  * 
@@ -56,6 +57,9 @@ public class GameView {
     private Image exitImage;
 
     private Label petitionCountLabel;
+
+    private Button pauseButton;
+    private Runnable pauseHandler;
 
     public GameView() {
         int height = Board.ROWS * TILE_SIZE;
@@ -338,12 +342,30 @@ public class GameView {
         scoreLabel = new Label("000");
         timerLabel = new Label("00:00");
         petitionsLabel = new Label("00 / 10");
-        Label gameStateLabel = new Label("|| PAUSE");
+
+        pauseButton = new Button("Ⅱ PAUSE");
+
+        pauseButton.setOnAction(event -> {
+            if (pauseHandler != null) {
+                pauseHandler.run();
+            }
+        });
 
         VBox scoreBox = createStatBox("PUBLIC SUPPORT", scoreLabel);
         VBox timeBox = createStatBox("TIME", timerLabel);
         VBox petitionBox = createStatBox("PETITIONS", petitionsLabel);
-        VBox gameBox = createStatBox("GAME", gameStateLabel);
+        VBox gameBox = createStatBox("GAME", pauseButton);
+
+        pauseButton.setStyle(
+            "-fx-background-color: transparent;" +
+            "-fx-text-fill: #fff2a8;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 0;" +
+            "-fx-cursor: hand;"
+        );
+
+pauseButton.setFocusTraversable(false);
 
         HBox statBoxes = new HBox(10, scoreBox, timeBox, petitionBox, gameBox);
         statBoxes.setAlignment(Pos.CENTER_RIGHT);
@@ -410,7 +432,7 @@ public class GameView {
         return root;
     }
 
-    private VBox createStatBox(String title, Label valueLabel) {
+    private VBox createStatBox(String title, Labeled valueLabel) {
         Label titleLabel = new Label(title);
         titleLabel.setStyle(
             "-fx-text-fill: #9deaff;" +
@@ -726,6 +748,25 @@ public class GameView {
         petitionsProgress.setProgress(
             Math.max(0, Math.min(1, progress))
         );
+    }
+
+    /**
+    * Sets the action to perform when the pause button is clicked.
+    */
+    public void setOnPause(Runnable handler) {
+        this.pauseHandler = handler;
+    }
+
+    /**
+    * Updates the pause button based on the game state.
+    */
+    public void updatePauseDisplay(boolean paused) {
+        if (pauseButton != null) {
+            pauseButton.setText(
+                paused ? "▶ RESUME" : "Ⅱ PAUSE"
+            );
+        }
+    
     }
 
 
