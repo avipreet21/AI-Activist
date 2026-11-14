@@ -36,11 +36,16 @@ public class GameController {
         timer.setCycleCount(Animation.INDEFINITE);
     }
 
-    //loads the map, puts the activist on the starting cell and starts the ticking
+    /**
+     * Loads the map, puts the activist on the starting cell 
+     * and starts the ticking
+     */
     public void startGame() {
         timer.stop();
+
         board = new Board();
         mainCharacter = new MainCharacter(board.getStartPosition());
+
         state = GameState.RUNNING;
         elapsedSeconds = 0;
         tickCount = 0;
@@ -53,7 +58,11 @@ public class GameController {
         timer.play();
     }
 
-    // one game tick: player move, enemies move, bonus updates and win or lose check
+    /**
+     * Updates the game state for each tick. Moves the player for one cell
+     * and updates the enemy. Handles rewards and checks for wins or loses
+     * and refresh the display
+     */
     public void update() {
         if (state != GameState.RUNNING) {
             return;
@@ -146,7 +155,7 @@ public class GameController {
     }
 
     /**
-     * Handles rewrads and punishments based on the player's current location
+     * Handles rewards and punishments based on the player's current location
      */
     private void handleCellContents() {
         Cell cell = board.getCell(mainCharacter.getPosition());
@@ -177,6 +186,8 @@ public class GameController {
     /**
      * Sets up keyboard input for player movement.
      * Supports WASD and arrow keys.
+     * 
+     * @param scene the JavaFX scene used to detect keyboard input
      */
     public void setupKeyboardInput(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
@@ -196,14 +207,20 @@ public class GameController {
         });
     }
 
-    //Saves the direction and applies it on the nect tick
+    /**
+     * Saves the player's direction for the next tick
+     * 
+     * @param direction the direction the player wants to move to 
+     */
     public void handleInput(Direction direction) {
         if (state == GameState.RUNNING && direction != null) {
             pendingDirection = direction;
         }
     }
 
-    //sometimes places a shield on a random empty cell
+    /**
+     * sometimes places a shield on a random empty cell
+     */
     public void spawnBonus() {
         if (activeBonus != null || random.nextDouble() >= BONUS_SPAWN_CHANCE) {
             return;
@@ -230,8 +247,10 @@ public class GameController {
         board.getCell(spot).setReward(activeBonus);
     }
 
-    //lose the game when score goes negative
-    //win on the exit with all petitions collected
+    /**
+     * lose the game when score goes negative win on the exit with 
+     * all petitions collected
+     */
     public void checkGameStatus() {
         if (state != GameState.RUNNING) {
             return;
@@ -250,7 +269,9 @@ public class GameController {
         }
     }
 
-    // Pause a running game or resuming a paused game
+    /**
+     * Pause a running game or resuming a paused game
+     */
     public void togglePause() {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
@@ -264,7 +285,9 @@ public class GameController {
         }
     }
 
-    //Count the shield down and remove when expired
+    /**
+     * Count the shield down and remove when expired
+     */
     private void updateBonus() {
         if (activeBonus == null) {
             return;
@@ -284,7 +307,13 @@ public class GameController {
         }
     }
 
-    // a shield needs an open cell with no character on it
+    /**
+     * A shield needs an open cell with no character on it
+     * 
+     * @param pos checks whether this position is avaliable to place a
+     * bonus reward
+     * @return whether it is free to place a bonus reward
+     */
     private boolean isFreeForBonus(Position pos) {
         Cell cell = board.getCell(pos);
 
@@ -305,6 +334,13 @@ public class GameController {
         return true;
     }
 
+    /**
+     * Checks if the two positions are at the same place
+     * 
+     * @param a the position to compare
+     * @param b the position to compare
+     * @return whether the two positions are the same place
+     */
     private boolean samePosition(Position a, Position b) {
         return a.getRow() == b.getRow() && a.getCol() == b.getCol();
     }
