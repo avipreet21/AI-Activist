@@ -29,7 +29,7 @@ public class GameController {
     private final Timeline timer;
     // private final Random random = new Random();
     private int tickCount;
-    private Direction pendingDirection;  // key pressed since the last tick
+    // private Direction pendingDirection;  // key pressed since the last tick
     // private BonusReward activeBonus;     // shield on the board or null
     // private Position activeBonusPosition;
 
@@ -42,15 +42,14 @@ public class GameController {
     //loads the map, puts the activist on the starting cell and starts the ticking
     public void startGame() {
         timer.stop();
-
         board = new Board();
         mainCharacter = new MainCharacter(board.getStartPosition());
-
         state = GameState.RUNNING;
         elapsedSeconds = 0;
         tickCount = 0;
-        pendingDirection = null;
-
+        // pendingDirection = null;
+        // activeBonus = null;
+        // activeBonusPosition = null;
         view.render(board, mainCharacter);
         timer.play();
     }
@@ -180,4 +179,29 @@ public class GameController {
         }
         
     }
+
+    //collect a reward or take a penalty from the cell the player on
+    private void handleCellContent() {
+        Cell cell = board.getCell(mainCharacter.getPosition());
+        Reward reward = cell.getReward();
+
+        if (reward instanceof RegularReward petition) {
+            mainCharacter.collectRegularReward(petition);
+            cell.setReward(null);
+        }
+        else if (reward instanceof BonusReward shield) {
+            mainCharacter.collectRegularReward(shield);
+            cell.setReward(null);
+            activeBonus = null;
+            activeBonusPosition = null;
+        }
+
+        Punishment punishment = cell.getPunishment();
+        if (punishment != null) {
+            mainCharacter.takePenalty(punishment);
+            cell.setPunishment(null);
+        }
+    }
+
+    
 }
