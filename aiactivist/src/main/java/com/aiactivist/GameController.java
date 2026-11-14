@@ -29,7 +29,7 @@ public class GameController {
     private final Timeline timer;
     // private final Random random = new Random();
     private int tickCount;
-    // private Direction pendingDirection;  // key pressed since the last tick
+    private Direction pendingDirection;  // key pressed since the last tick
     // private BonusReward activeBonus;     // shield on the board or null
     // private Position activeBonusPosition;
 
@@ -42,14 +42,15 @@ public class GameController {
     //loads the map, puts the activist on the starting cell and starts the ticking
     public void startGame() {
         timer.stop();
+
         board = new Board();
         mainCharacter = new MainCharacter(board.getStartPosition());
+
         state = GameState.RUNNING;
         elapsedSeconds = 0;
         tickCount = 0;
-        // pendingDirection = null;
-        // activeBonus = null;
-        // activeBonusPosition = null;
+        pendingDirection = null;
+
         view.render(board, mainCharacter);
         timer.play();
     }
