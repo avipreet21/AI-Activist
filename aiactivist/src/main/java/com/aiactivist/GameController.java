@@ -203,5 +203,39 @@ public class GameController {
         }
     }
 
-    
+    //Count the shield down and remove when expired
+    private void updateBonus() {
+        if (activateBonus == null) {
+            return;
+        }
+        activeBonus.tick();
+        if (activeBonus.isExpired()) {
+            Cell cell = board.getCell(activateBonusPosition);
+            if (cell.getReward() == activeBonus) {
+                cell.setReward(null);
+            }
+            activateBonus = null;
+            activateBonusPosition = null;
+        }
+    }
+
+    // a shield needs an open cell with no character on it
+    private boolean isFreeForBonus(Position pos) {
+        Cell cell = board.getCell(pos);
+        if (cell == null || !cell.isWalkable() || cell.isStart() || cell.isExit() || cell.getReward() != null || cell.getPunishment() != null) {
+            return false;
+        }
+        if (samePosition(pos, mainCharacter.getPosition())){
+            return flase;
+        }
+        for (MovingEnemy enemy : board.getEnemies()) {
+            if (samePosition(pos, enemy.getPosition())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+
 }
