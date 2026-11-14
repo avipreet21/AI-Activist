@@ -109,6 +109,74 @@ public class GameController {
         }
     }
 
+    /**
+     * Checks whether en emepy has caught the player
+     * 
+     * @return true if the enemy has caught the player
+     */
+    private boolean isCaughtByEnemy() {
+        Position playerPos = mainCharacter.getPosition();
+
+        for (MovingEnemy enemy : board.getEnemies()) {
+            Position enemyPos = enemy.getPosition();
+
+            if (playerPos.getRow() == enemyPos.getRow() &&
+                playerPos.getCol() == enemyPos.getCol()) {
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * End the game and show the final result
+     * 
+     * @param result the final game state
+     */
+    public void endGame(GameState result) {
+        state = result;
+        timer.stop();
+
+        view.updateGameStat(
+            mainCharacter.getScore(),
+            elapsedSeconds,
+            mainCharacter.getTotalCollectedRewards(),
+            board.getRequiredRegularRewards()
+        );
+
+        view.showGameResult(result, mainCharacter, elapsedSeconds);
+    }
+
+    /**
+     * Handles rewrads and punishments based on the player's current location
+     */
+    private void handleCellContents() {
+        Cell cell = board.getCell(mainCharacter.getPosition());
+
+        if (cell.getReward() instanceof RegularReward) {
+            // Regular petition
+            mainCharacter.collectRegularReward((RegularReward) cell.getReward());
+            cell.setReward(null);
+        } else if (cell.getReward() instanceof BonusReward) {
+            // Bonus Reward
+            mainCharacter.collectBonusReward((BonusReward) cell.getReward());
+
+            if (cell.getReward() == activeBonus) {
+                activeBonus = null;
+                activeBonusPosition = null;
+            }
+
+            cell.setReward(null);
+        }
+
+        // AI Chip
+        if (cell.getPunishment() != null) {
+            mainCharacter.takePenalty(cell.getPunishment());
+            cell.setPunishment(null);
+        }
+    }
+
 /**
  * Sets up keyboard input for player movement.
  * Supports WASD and arrow keys.
