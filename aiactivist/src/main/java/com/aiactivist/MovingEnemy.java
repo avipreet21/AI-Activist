@@ -34,25 +34,6 @@ class MovingEnemy extends MovingCharacter {
      * @param gameboard 2D grid build by class board
      */
     public void update(Board gameboard, MainCharacter activist) {
-        // Check the distance between the enemy and the player
-        int distance = Math.abs(pos.getRow() - activist.getPosition().getRow())
-                     + Math.abs(pos.getCol() - activist.getPosition().getCol());
-
-        // Moves randomly when the player is outside detection range
-        if (distance > 5) {
-            Direction[] directions = Direction.values();
-            int start = java.util.concurrent.ThreadLocalRandom.current().nextInt(directions.length);
-
-            for (int i = 0; i < directions.length; i++) {
-                Direction direction = directions[(start + i) % directions.length];
-
-                if (move(direction, gameboard)) {
-                    return;
-                }
-            }
-            return;
-        }
-
         // Queue and visited for implementing breadth first search
         Queue<int[]> queue = new ArrayDeque<>();
         boolean[][] visited = new boolean[Board.ROWS][Board.COLS];
