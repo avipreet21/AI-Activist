@@ -124,8 +124,27 @@ public class GameController {
         }
     }
 
+    //sometimes places a shield on a random empty cell
     public void spawnBonus() {
-
+        if (activeBonus != null || random.nextDouble() >= BONUS_SPAWN_CHANCE) {
+            return;
+        }
+        List<Position> freeCells = new ArrayList<>();
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCell(); col++) {
+                Position pos = new Position(row, col);
+                if (isFreeForBonus(pos)) {
+                    freeCells.add(pos);
+                }
+            }
+        }
+        if (freeCells.isEmpty()) {
+            return;
+        }
+        position spot = freeCells.get(random.nextInt(freeCell.size()));
+        activeBonus = new BonusReward(BONUS_DURATION_TICKS);
+        activeBonusPosition = spot;
+        board.getCell(spot).setReward(activeBonus);
     }
 
     //lose the game when score goes negative
