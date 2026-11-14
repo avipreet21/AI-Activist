@@ -164,7 +164,19 @@ public class GameController {
         }
     }
 
+    // Pause a running game or resuming a paused game
     public void togglePause() {
+        if (state == GameState.RUNNING) {
+            state = GameState.PAUSED;
+            timer.stop();
+            view.updatePauseDisplay(true);
+        }
+        else if (state == GameState.PAUSED) {
+            state = GameState.RUNNING;
+            pendingDirection = null;
+            timer.play();
+            view.updatePauseDisplay();
+        }
         
     }
 }
