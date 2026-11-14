@@ -18,6 +18,7 @@ import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.transform.Scale;
 import javafx.scene.layout.GridPane;
+import javafx.scene.control.Button;
 
 /**
  * 
@@ -158,6 +159,152 @@ public class GameView {
     public Canvas getCanvas() {
         return canvas;
     }
+
+
+    /**
+    * Creates the game start screen.
+    */
+    public StackPane showStartScreen(Runnable onStart) {
+        StackPane startScreen = new StackPane();
+        startScreen.setStyle("-fx-background-color: #08263a;");
+
+        // ===== Title =====
+        Label title = new Label("AI ACTIVIST");
+        title.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 52px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        Label subtitle = new Label(
+            "FIGHT FOR PRIVACY. BUILD PUBLIC SUPPORT."
+        );
+        subtitle.setStyle(
+            "-fx-text-fill: #66d9ff;" +
+            "-fx-font-size: 17px;"
+        );
+
+        VBox header = new VBox(8, title, subtitle);
+        header.setAlignment(Pos.CENTER);
+
+        // ===== Characters =====
+        Label characterTitle = new Label(
+            "THE ACTIVIST VS. THE AI EXECUTIVES"
+        );
+        characterTitle.setStyle(
+            "-fx-text-fill: #1ed6ff;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        HBox characters = new HBox(24,
+            createStartCharacter("SUNDAR", "/images/sundar.png", 90, "#ffd54f", false),
+            createStartCharacter("ELON", "/images/elon.png", 105, "#7dc7ff", false),
+            createStartCharacter("YOU", "/images/player.png", 160, "#66ffcc", true),
+            createStartCharacter("SAM", "/images/sam.png", 105, "#d291ff", false),
+            createStartCharacter("DARIO", "/images/dario.png", 90, "#ffb38a", false)
+        );
+
+        characters.setAlignment(Pos.BOTTOM_CENTER);
+
+        VBox characterPanel = new VBox(25, characterTitle, characters);
+        characterPanel.setAlignment(Pos.CENTER);
+        characterPanel.setPadding(new Insets(25));
+        characterPanel.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        // ===== Mission =====
+        Label missionTitle = createSectionTitle("MISSION");
+
+        Label missionText = new Label(
+            "Collect petitions to build public support.\n\n" +
+            "Avoid enemies and AI chips.\n\n" +
+            "Reach the exit after collecting all petitions!"
+        );
+
+        missionText.setStyle(
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 16px;"
+        );
+        missionText.setWrapText(true);
+
+        VBox missionBox = new VBox(20, missionTitle, missionText);
+        missionBox.setPrefWidth(420);
+        missionBox.setPadding(new Insets(24));
+        missionBox.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        // ===== Controls =====
+        Label controlsTitle = createSectionTitle("CONTROLS");
+
+        HBox keys = new HBox(60,
+            createKeyGrid(false),
+            createKeyGrid(true)
+        );
+        keys.setAlignment(Pos.CENTER);
+
+        Label controlsText = new Label(
+            "MOVE WITH ARROW KEYS OR WASD"
+        );
+        controlsText.setStyle(
+            "-fx-text-fill: #9bb8cc;" +
+            "-fx-font-size: 13px;"
+        );
+
+        VBox controlsBox = new VBox(
+            20, controlsTitle, keys, controlsText
+        );
+        controlsBox.setAlignment(Pos.CENTER);
+        controlsBox.setPrefWidth(420);
+        controlsBox.setPadding(new Insets(24));
+        controlsBox.setStyle(
+            "-fx-border-color: #1ed6ff;" +
+            "-fx-border-width: 2;"
+        );
+
+        // Mission and Controls side by side
+        HBox information = new HBox(20, missionBox, controlsBox);
+        information.setAlignment(Pos.CENTER);
+
+        // ===== Start Button =====
+        Button startButton = new Button("START GAME");
+        startButton.setPrefSize(260, 55);
+
+        startButton.setStyle(
+            "-fx-background-color: #1ed6ff;" +
+            "-fx-text-fill: #08263a;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-cursor: hand;"
+        );
+
+        startButton.setOnAction(event -> {
+            if (onStart != null) {
+                onStart.run();
+            }
+        });
+
+        // ===== Main Layout =====
+        VBox layout = new VBox(
+            35,
+            header,
+            characterPanel,
+            information,
+            startButton
+        );
+
+        layout.setAlignment(Pos.CENTER);
+        layout.setPadding(new Insets(35));
+
+        startScreen.getChildren().add(layout);
+
+        return startScreen;
+    }
+
 
     /**
     * Creates and returns the main game UI layout.
@@ -504,6 +651,40 @@ public class GameView {
 
         return card;
     }
+
+
+    /**
+    * Creates a character display for the start screen.
+    */
+    private VBox createStartCharacter(String name, String imagePath, double imageSize, String borderColor, boolean isPlayer) {
+
+        ImageView image = createIcon(imagePath, imageSize);
+        image.setSmooth(false);
+
+        // Character image frame
+        StackPane imageFrame = new StackPane(image);
+        imageFrame.setPadding(new Insets(isPlayer ? 16 : 10));
+        imageFrame.setStyle(
+            "-fx-border-color: " + borderColor + ";" +
+            "-fx-border-width: " + (isPlayer ? 3 : 2) + ";" +
+            "-fx-background-color: #12354a;"
+        );
+
+        // Character name
+        Label nameLabel = new Label(name);
+        nameLabel.setStyle(
+            "-fx-text-fill: " + borderColor + ";" +
+            "-fx-font-size: " + (isPlayer ? 20 : 15) + "px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        VBox character = new VBox(12, imageFrame, nameLabel);
+        character.setAlignment(Pos.BOTTOM_CENTER);
+        character.setMinWidth(isPlayer ? 200 : 160);
+
+        return character;
+    }
+
 
     /**
     * Updates the game statistics displayed in the UI.
