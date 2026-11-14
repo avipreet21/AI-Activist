@@ -8,6 +8,8 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 // import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
 
 //Runs the game loops
 public class GameController {
@@ -89,6 +91,31 @@ public class GameController {
             view.render(board, mainCharacter);
         }
     }
+
+
+/**
+ * Sets up keyboard input for player movement.
+ * Supports WASD and arrow keys.
+ */
+    public void setupKeyboardInput(Scene scene) {
+        scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            Direction direction = switch (event.getCode()) {
+                case W, UP -> Direction.UP;
+                case S, DOWN -> Direction.DOWN;
+                case A, LEFT -> Direction.LEFT;
+                case D, RIGHT -> Direction.RIGHT;
+                default -> null;
+            };
+
+            if (direction != null) {
+                System.out.println("Direction: " + direction);
+                handleInput(direction);
+                event.consume();
+            }
+        });
+        
+    }
+
 
     public void handleInput(Direction direction) {
 
