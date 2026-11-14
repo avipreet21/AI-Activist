@@ -60,6 +60,7 @@ public class GameView {
 
     private Button pauseButton;
     private Runnable pauseHandler;
+    private Runnable restartHandler;
 
     public GameView() {
         int height = Board.ROWS * TILE_SIZE;
@@ -758,6 +759,13 @@ pauseButton.setFocusTraversable(false);
     }
 
     /**
+    * Sets the action to perform when the restart button is clicked.
+    */
+    public void setOnRestart(Runnable handler) {
+        this.restartHandler = handler;
+    }
+
+    /**
     * Updates the pause button based on the game state.
     */
     public void updatePauseDisplay(boolean paused) {
@@ -822,9 +830,28 @@ pauseButton.setFocusTraversable(false);
         finalScore.setStyle("-fx-text-fill: white;");
         finalTime.setStyle("-fx-text-fill: white;");
 
+        // Restart button
+        Button restartButton = new Button("PLAY AGAIN");
+
+        restartButton.setPrefSize(220, 50);
+
+        restartButton.setStyle(
+            "-fx-background-color: #1ed6ff;" +
+            "-fx-text-fill: #08263a;" +
+            "-fx-font-size: 20px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-cursor: hand;"
+        );
+
+        restartButton.setOnAction(event -> {
+            if (restartHandler != null) {
+                restartHandler.run();
+            }
+        });
+
         // Result screen layout
         VBox resultPanel = new VBox(
-            20, resultTitle, finalScore, finalTime
+            20, resultTitle, finalScore, finalTime, restartButton
         );
 
         resultPanel.setAlignment(Pos.CENTER);
