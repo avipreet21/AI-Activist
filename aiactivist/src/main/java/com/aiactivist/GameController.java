@@ -40,10 +40,8 @@ public class GameController {
     //loads the map, puts the activist on the starting cell and starts the ticking
     public void startGame() {
         timer.stop();
-
         board = new Board();
         mainCharacter = new MainCharacter(board.getStartPosition());
-
         state = GameState.RUNNING;
         elapsedSeconds = 0;
         tickCount = 0;
@@ -262,4 +260,29 @@ public class GameController {
         }
         
     }
+
+    //collect a reward or take a penalty from the cell the player on
+    private void handleCellContent() {
+        Cell cell = board.getCell(mainCharacter.getPosition());
+        Reward reward = cell.getReward();
+
+        if (reward instanceof RegularReward petition) {
+            mainCharacter.collectRegularReward(petition);
+            cell.setReward(null);
+        }
+        else if (reward instanceof BonusReward shield) {
+            mainCharacter.collectRegularReward(shield);
+            cell.setReward(null);
+            activeBonus = null;
+            activeBonusPosition = null;
+        }
+
+        Punishment punishment = cell.getPunishment();
+        if (punishment != null) {
+            mainCharacter.takePenalty(punishment);
+            cell.setPunishment(null);
+        }
+    }
+
+    
 }
