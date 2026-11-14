@@ -7,6 +7,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 // import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
@@ -116,17 +117,32 @@ public class GameController {
         
     }
 
-
+    //Saves the direction and applies it on the nect tick
     public void handleInput(Direction direction) {
-
+        if (state == GameState.RUNNING && direction != null) {
+            pendingDirection = direction;
+        }
     }
 
     public void spawnBonus() {
 
     }
 
+    //lose the game when score goes negative
+    //win on the exit with all petitions collected
     public void checkGameStatus() {
-
+        if (state != GameState.RUNNING) {
+            return;
+        }
+        if (mainCharacter.getScore() < 0) {
+            endGame(GameState.LOST);
+            return;
+        }
+        Cell Current = board.getCell(mainCharacter.getPosition());
+        boolean allPetition = mainCharacter.getTotalCollectedRewards() >= board.getRequiredRegularRewards();
+        if (current.isExit() && allPetition) {
+            endGame(GameState.WON);
+        }
     }
 
     public void togglePause() {
