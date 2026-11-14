@@ -60,7 +60,7 @@ class MovingEnemy extends MovingCharacter {
             for (int i = 0; i < 4; i++) {
                 int new_x = pop[0] + direction_x[i];
                 int new_y = pop[1] + direction_y[i];
-                if (gameboard.isWalkable(new Position(new_x, new_y)) && !visited[new_y][new_x]) {
+                if (gameboard.isWalkable(new Position(new_y, new_x)) && !visited[new_y][new_x]) {
                     queue.add(new int[] { new_x, new_y });
                     visited[new_y][new_x] = true;
 

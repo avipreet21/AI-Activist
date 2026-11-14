@@ -13,8 +13,7 @@ import javafx.scene.input.KeyEvent;
 //Runs the game loops
 public class GameController {
 
-    private static final int TICK_MS = 250;     //time between ticks
-    private static final int BONUS_POINTS = 20;
+    private static final int TICK_MS = 150;     // time between ticks
     private static final int BONUS_DURATION_TICKS = 20;   // how long a shield stays
     private static final double BONUS_SPAWN_CHANCE = 0.03;
 
@@ -82,7 +81,7 @@ public class GameController {
             return;
         }
 
-        // Emenies move every tick, even if the player didn't
+        // Enemies move 1 tick at a time
         for (MovingEnemy enemy : board.getEnemies()) {
             enemy.update(board, mainCharacter);
         }
@@ -175,10 +174,10 @@ public class GameController {
         }
     }
 
-/**
- * Sets up keyboard input for player movement.
- * Supports WASD and arrow keys.
- */
+    /**
+     * Sets up keyboard input for player movement.
+     * Supports WASD and arrow keys.
+     */
     public void setupKeyboardInput(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
             Direction direction = switch (event.getCode()) {
@@ -195,7 +194,6 @@ public class GameController {
                 event.consume();
             }
         });
-        
     }
 
     //Saves the direction and applies it on the nect tick
@@ -210,19 +208,23 @@ public class GameController {
         if (activeBonus != null || random.nextDouble() >= BONUS_SPAWN_CHANCE) {
             return;
         }
+
         List<Position> freeCells = new ArrayList<>();
+
         for (int row = 0; row < board.getRows(); row++) {
-            for (int col = 0; col < board.getCell(); col++) {
+            for (int col = 0; col < board.getCols(); col++) {
                 Position pos = new Position(row, col);
                 if (isFreeForBonus(pos)) {
                     freeCells.add(pos);
                 }
             }
         }
+
         if (freeCells.isEmpty()) {
             return;
         }
-        position spot = freeCells.get(random.nextInt(freeCell.size()));
+
+        Position spot = freeCells.get(random.nextInt(freeCells.size()));
         activeBonus = new BonusReward(BONUS_DURATION_TICKS);
         activeBonusPosition = spot;
         board.getCell(spot).setReward(activeBonus);
@@ -234,12 +236,15 @@ public class GameController {
         if (state != GameState.RUNNING) {
             return;
         }
+
         if (mainCharacter.getScore() < 0) {
             endGame(GameState.LOST);
             return;
         }
-        Cell Current = board.getCell(mainCharacter.getPosition());
+
+        Cell current = board.getCell(mainCharacter.getPosition());
         boolean allPetition = mainCharacter.getTotalCollectedRewards() >= board.getRequiredRegularRewards();
+
         if (current.isExit() && allPetition) {
             endGame(GameState.WON);
         }
@@ -251,72 +256,56 @@ public class GameController {
             state = GameState.PAUSED;
             timer.stop();
             view.updatePauseDisplay(true);
-        }
-        else if (state == GameState.PAUSED) {
+        } else if (state == GameState.PAUSED) {
             state = GameState.RUNNING;
             pendingDirection = null;
             timer.play();
-            view.updatePauseDisplay();
-        }
-        
-    }
-
-    //collect a reward or take a penalty from the cell the player on
-    private void handleCellContent() {
-        Cell cell = board.getCell(mainCharacter.getPosition());
-        Reward reward = cell.getReward();
-
-        if (reward instanceof RegularReward petition) {
-            mainCharacter.collectRegularReward(petition);
-            cell.setReward(null);
-        }
-        else if (reward instanceof BonusReward shield) {
-            mainCharacter.collectRegularReward(shield);
-            cell.setReward(null);
-            activeBonus = null;
-            activeBonusPosition = null;
-        }
-
-        Punishment punishment = cell.getPunishment();
-        if (punishment != null) {
-            mainCharacter.takePenalty(punishment);
-            cell.setPunishment(null);
+            view.updatePauseDisplay(false);
         }
     }
 
     //Count the shield down and remove when expired
     private void updateBonus() {
-        if (activateBonus == null) {
+        if (activeBonus == null) {
             return;
         }
+
         activeBonus.tick();
+
         if (activeBonus.isExpired()) {
-            Cell cell = board.getCell(activateBonusPosition);
+            Cell cell = board.getCell(activeBonusPosition);
+
             if (cell.getReward() == activeBonus) {
                 cell.setReward(null);
             }
-            activateBonus = null;
-            activateBonusPosition = null;
+
+            activeBonus = null;
+            activeBonusPosition = null;
         }
     }
 
     // a shield needs an open cell with no character on it
     private boolean isFreeForBonus(Position pos) {
         Cell cell = board.getCell(pos);
+
         if (cell == null || !cell.isWalkable() || cell.isStart() || cell.isExit() || cell.getReward() != null || cell.getPunishment() != null) {
             return false;
         }
+
         if (samePosition(pos, mainCharacter.getPosition())){
-            return flase;
+            return false;
         }
+
         for (MovingEnemy enemy : board.getEnemies()) {
             if (samePosition(pos, enemy.getPosition())) {
                 return false;
             }
         }
+
         return true;
     }
 
-
-
+    private boolean samePosition(Position a, Position b) {
+        return a.getRow() == b.getRow() && a.getCol() == b.getCol();
+    }
 }
