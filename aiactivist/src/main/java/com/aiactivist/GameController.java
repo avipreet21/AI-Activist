@@ -1,13 +1,11 @@
 package com.aiactivist;
 
-// import java.util.ArrayList;
-// import java.util.List;
-// import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-// import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
@@ -16,9 +14,9 @@ import javafx.scene.input.KeyEvent;
 public class GameController {
 
     private static final int TICK_MS = 250;     //time between ticks
-    // private static final int BONUS_POINTS = 20;
-    // private static final int BONUS_DURATION_TICKS = 20;   // how long a shield stays
-    // private static final double BONUS_SPAWN_CHANCE = 0.03;
+    private static final int BONUS_POINTS = 20;
+    private static final int BONUS_DURATION_TICKS = 20;   // how long a shield stays
+    private static final double BONUS_SPAWN_CHANCE = 0.03;
 
     private Board board;
     private MainCharacter mainCharacter;
@@ -27,11 +25,11 @@ public class GameController {
     private final GameView view;
 
     private final Timeline timer;
-    // private final Random random = new Random();
+    private final Random random = new Random();
     private int tickCount;
     private Direction pendingDirection;  // key pressed since the last tick
-    // private BonusReward activeBonus;     // shield on the board or null
-    // private Position activeBonusPosition;
+    private BonusReward activeBonus;     // shield on the board or null
+    private Position activeBonusPosition;
 
     public GameController(GameView view) {
         this.view = view;
@@ -51,49 +49,65 @@ public class GameController {
         tickCount = 0;
         pendingDirection = null;
 
+        activeBonus = null;
+        activeBonusPosition = null;
+
         view.render(board, mainCharacter);
         timer.play();
     }
 
-    //one game tick: player move, enemies move, bonus updates and win or lose check
+    // one game tick: player move, enemies move, bonus updates and win or lose check
     public void update() {
         if (state != GameState.RUNNING) {
             return;
         }
+
         tickCount++;
         elapsedSeconds = (tickCount * TICK_MS) / 1000;
 
-        //player moves at most one cell per tick
-        // if (pendingDirection != null) {
-        //     boolean moved = mainCharacter.move(pendingDirection, board);
-        //     pendingDirection = null;
-        //     if (moved) {
-        //         handleCellContents();
-        //     }
-        // }
-        // if (isCaughtByEnemy()) {
-        //     endGame(GameState.LOST);
-        //     return;
-        // }
+        // Move the player at most one cell per tick
+        if (pendingDirection != null) {
+            boolean moved = mainCharacter.move(pendingDirection, board);
+            pendingDirection = null;
 
-        // enemies move every tick, even if the player didn't
+            if (moved) {
+                handleCellContents();
+            }
+        }
+
+        if (state != GameState.RUNNING) {
+            return;
+        }
+
+        if (isCaughtByEnemy()) {
+            endGame(GameState.LOST);
+            return;
+        }
+
+        // Emenies move every tick, even if the player didn't
         for (MovingEnemy enemy : board.getEnemies()) {
             enemy.update(board, mainCharacter);
         }
-        // if (isCaughtByEnemy()) {
-        //     endGame(GameState.LOST);
-        //     return;
-        // }
+        
+        if (isCaughtByEnemy()) {
+            endGame(GameState.LOST);
+            return;
+        }
 
-        // updateBonus();
+        updateBonus();
         spawnBonus();
         checkGameStatus();
 
         if (state == GameState.RUNNING) {
             view.render(board, mainCharacter);
+            view.updateGameStat(
+                mainCharacter.getScore(),
+                elapsedSeconds,
+                mainCharacter.getTotalCollectedRewards(),
+                board.getRequiredRegularRewards()
+            );
         }
     }
-
 
 /**
  * Sets up keyboard input for player movement.
