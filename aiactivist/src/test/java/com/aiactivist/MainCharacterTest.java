@@ -35,5 +35,49 @@ public class MainCharacterTest {
         assertEquals(1, player.getTotalCollectedRewards());
     }
 
+    @Test
+    public void testMultipleRegularReward() {
+        player.collectRegularReward(regularReward);
+        player.collectRegularReward(regularReward);
+        player.collectRegularReward(regularReward);
 
+        assertEquals(30, player.getScore());
+        assertEquals(3, player.getTotalCollectedRewards());
+    }
+
+    @Test
+    public void testOneBonusReward() {
+        player.collectBonusReward(bonusReward);
+
+        assertEquals(20, player.getScore());
+        assertEquals(0, player.getTotalCollectedRewards());
+    }
+
+    @Test
+    public void testMultipleBonusReward() {
+        player.collectBonusReward(bonusReward);
+        player.collectBonusReward(bonusReward);
+        player.collectBonusReward(bonusReward);
+
+        assertEquals(60, player.getScore());
+        assertEquals(0, player.getTotalCollectedRewards());
+    }
+
+    @Test
+    public void testOnePunishment() {
+        player.takePenalty(punishment);
+
+        assertEquals(-20, player.getScore());
+        assertEquals(0, player.getTotalCollectedRewards());
+    }
+
+    @Test
+    public void testMultiplePunishment() {
+        player.takePenalty(punishment);
+        player.takePenalty(punishment);
+        player.takePenalty(punishment);
+
+        assertEquals(-60, player.getScore());
+        assertEquals(0, player.getTotalCollectedRewards());
+    }
 }
