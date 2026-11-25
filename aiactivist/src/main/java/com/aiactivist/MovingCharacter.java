@@ -18,33 +18,26 @@ public abstract class MovingCharacter {
      * @param gameboard 2D grid build by class board
      */
     public boolean move(Direction direction, Board gameboard) {
-        switch (direction) {
-            case UP:
-                if (gameboard.isWalkable(new Position(pos.getRow() - 1, pos.getCol()))) {
-                    pos.moveUp();
-                    return true;
-                }
-                break;
-            case DOWN:
-                if (gameboard.isWalkable(new Position(pos.getRow() + 1, pos.getCol()))) {
-                    pos.moveDown();
-                    return true;
-                }
-                break;
-            case LEFT:
-                if (gameboard.isWalkable(new Position(pos.getRow(), pos.getCol() - 1))) {
-                    pos.moveLeft();
-                    return true;
-                }
-                break;
-            case RIGHT:
-                if (gameboard.isWalkable(new Position(pos.getRow(), pos.getCol() + 1))) {
-                    pos.moveRight();
-                    return true;
-                }
-                break;
+        Position next;
+
+        if (direction == Direction.UP) {
+            next = new Position(pos.getRow() - 1, pos.getCol());
+        } else if (direction == Direction.DOWN) {
+            next = new Position(pos.getRow() + 1, pos.getCol());
+        } else if (direction == Direction.LEFT) {
+            next = new Position(pos.getRow(), pos.getCol() - 1);
+        } else {
+            next = new Position(pos.getRow(), pos.getCol() + 1);
         }
-        return false;
+
+        if (!gameboard.isWalkable(next)) {
+            return false;
+        }
+
+        pos.setRow(next.getRow());
+        pos.setCol(next.getCol());
+        
+        return true;
     }
 
     /**
