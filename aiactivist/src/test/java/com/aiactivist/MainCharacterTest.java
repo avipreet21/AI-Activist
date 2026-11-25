@@ -13,13 +13,14 @@ public class MainCharacterTest {
 
     @BeforeEach
     public void setUp() {
-        player = new MainCharacter(new Position(0,0));
+        player = new MainCharacter(new Position(1,1));
     }
 
-    // Parameters: regularReward, bonusReward, punishment
-    // Characteristics: 0, 1 or multiple regularReward, bonusReward, or punishment
-    // Constraints: N/A
-    // 
+    /*
+    Parameters: regularReward, bonusReward, punishment
+    Characteristics: 0, 1 or multiple regularReward, bonusReward, or punishment
+    Constraints: N/A
+    */
 
     @Test
     public void testInitialState() {
