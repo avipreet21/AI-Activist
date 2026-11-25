@@ -22,5 +22,7 @@ public class MovingCharacterTest {
     Constraints: N/A
     */
 
+    @Test
+    public void 
 
 }

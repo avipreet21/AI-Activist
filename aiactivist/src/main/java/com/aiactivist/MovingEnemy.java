@@ -60,7 +60,8 @@ class MovingEnemy extends MovingCharacter {
             for (int i = 0; i < 4; i++) {
                 int new_x = pop[0] + direction_x[i];
                 int new_y = pop[1] + direction_y[i];
-                if (gameboard.isWalkable(new Position(new_y, new_x)) && !visited[new_y][new_x]) {
+                if (gameboard.isWalkable(new Position(new_y, new_x)) && !visited[new_y][new_x]
+                    && !isOccupiedByOtherEnemy(gameboard, new_y, new_x)) {
                     queue.add(new int[] { new_x, new_y });
                     visited[new_y][new_x] = true;
 
@@ -91,5 +92,23 @@ class MovingEnemy extends MovingCharacter {
         // move one step
         pos.setCol(target[0]);
         pos.setRow(target[1]);
+    }
+
+    /**
+     * Checks if the cell is already occupied by another enemy
+     * 
+     * @param board the board of the game containing the enemies
+     * @param row the row to check
+     * @param col the col to check
+     * @return true if another enemy occupies the cell
+     */
+    private boolean isOccupiedByOtherEnemy(Board board, int row, int col) {
+        for (MovingEnemy enemy : board.getEnemies()) {
+            if (enemy != this && enemy.getPosition().getRow() == row && enemy.getPosition().getCol() == col) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

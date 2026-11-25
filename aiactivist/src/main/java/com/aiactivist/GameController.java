@@ -74,7 +74,6 @@ public class GameController {
         // Move the player at most one cell per tick
         if (pendingDirection != null) {
             boolean moved = mainCharacter.move(pendingDirection, board);
-            pendingDirection = null;
 
             if (moved) {
                 handleCellContents();
@@ -202,6 +201,23 @@ public class GameController {
             if (direction != null) {
                 System.out.println("Direction: " + direction);
                 handleInput(direction);
+                event.consume();
+            }
+        });
+
+        scene.addEventHandler(KeyEvent.KEY_RELEASED, event -> {
+            Direction direction = switch (event.getCode()) {
+                case W, UP -> Direction.UP;
+                case S, DOWN -> Direction.DOWN;
+                case A, LEFT -> Direction.LEFT;
+                case D, RIGHT -> Direction.RIGHT;
+                default -> null;
+            };
+
+            if (direction != null) {
+                if (pendingDirection == direction) {
+                    pendingDirection = null;
+                }
                 event.consume();
             }
         });

@@ -61,17 +61,17 @@ public class Board {
 
                 if (cell.isWalkable() && !cell.isStart() && !cell.isExit()
                         && cell.getReward() == null
-                        && (row * 3 + col) % 19 == 0) {
+                        && (row * 3 + col) % 47 == 0) {
                     cell.setPunishment(new Punishment());
                 }
             }
         }
 
         // Creates four moving enemies
-        enemies.add(new MovingEnemy("Sundar Pichai", new Position(7,15)));
-        enemies.add(new MovingEnemy("Elon Musk", new Position(3,12)));
-        enemies.add(new MovingEnemy("Sam Altman", new Position(10,18)));
-        enemies.add(new MovingEnemy("Dario Amodei", new Position(12,8)));
+        enemies.add(new MovingEnemy("Sundar Pichai", new Position(12,18)));
+        enemies.add(new MovingEnemy("Elon Musk", new Position(13,19)));
+        enemies.add(new MovingEnemy("Sam Altman", new Position(10,16)));
+        enemies.add(new MovingEnemy("Dario Amodei", new Position(14,12)));
     }
 
     /**
@@ -98,56 +98,28 @@ public class Board {
         }
 
         // Create some internal walls
-        for (int col = 3; col <= 10; col++) {
+        for (int col = 4; col <= 6; col++) {
             cells[4][col].setWall(true);
         }
 
-        for (int col = 12; col <= 20; col++) {
+        for (int col = 13; col <= 15; col++) {
             cells[9][col].setWall(true);
         }
 
-        for (int row = 6; row <= 8; row++) {
+        for (int row = 7; row <= 8; row++) {
             cells[row][8].setWall(true);
         }
 
-        // Left side vertical wall
-        for (int row = 7; row <= 11; row++) {
+        for (int row = 8; row <= 9; row++) {
             cells[row][4].setWall(true);
         }
 
-        // Lower middle horizontal wall
-        for (int col = 7; col <= 11; col++) {
+        for (int col = 8; col <= 9; col++) {
             cells[11][col].setWall(true);
         }
 
-        // Lower left vertical wall
-        for (int row = 12; row <= 13; row++) {
-            cells[row][3].setWall(true);
-        }
-
-        // Lower right horizontal wall
-        for (int col = 11; col <= 16; col++) {
+        for (int col = 12; col <= 13; col++) {
             cells[13][col].setWall(true);
-        }
-
-        // Top right horizontal wall
-        for (int col = 16; col <= 18; col++) {
-            cells[2][col].setWall(true);
-        }
-
-        // Right side vertical wall
-        for (int row = 4; row <= 5; row++) {
-            cells[row][20].setWall(true);
-        }
-
-        // Upper right wall
-        for (int col = 17; col <= 19; col++) {
-            cells[7][col].setWall(true);
-        }
-
-        // Middle right wall
-        for (int col = 11; col <= 13; col++) {
-            cells[5][col].setWall(true);
         }
 
         // Set player starting position
