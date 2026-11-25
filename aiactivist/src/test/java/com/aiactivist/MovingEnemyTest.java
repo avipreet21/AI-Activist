@@ -125,11 +125,35 @@ public class MovingEnemyTest {
     public void testDetourRight() {
         player = new MainCharacter(new Position(3,6));
         enemy = new MovingEnemy("Elon Musk", new Position(5,5));
-
+        board.getEnemies().add(enemy); // For structural testing
+        
         enemy.update(board, player);
 
         Position pos = enemy.getPosition();
         assertEquals(5, pos.getRow());
         assertEquals(6, pos.getCol());
+    }
+
+    // Structural testing after seeing the coverage
+    @Test
+    public void testGetName() {
+        enemy = new MovingEnemy("Elon Musk", new Position(1,1));
+
+        assertEquals("Elon Musk", enemy.getName());
+    }
+
+    @Test
+    public void testUnreachablePlayer() {
+        player = new MainCharacter(new Position(1, 1));
+        enemy = new MovingEnemy("Elon Musk", new Position(3, 2));
+
+        board.getEnemies().add(new MovingEnemy("Sam Altman", new Position(1, 2)));
+        board.getEnemies().add(new MovingEnemy("Dario Amodei", new Position(2, 1)));
+
+        enemy.update(board, player);
+
+        Position pos = enemy.getPosition();
+        assertEquals(3, pos.getRow());
+        assertEquals(2, pos.getCol());
     }
 }
