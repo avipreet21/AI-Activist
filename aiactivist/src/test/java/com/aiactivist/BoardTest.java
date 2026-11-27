@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class BoardTest {
 
@@ -93,6 +95,51 @@ public class BoardTest {
             }
         }
     }
+
+    @Test
+    public void testGetCellOutOfBounds() {
+        Board board = new Board();
+
+        assertNull(board.getCell(new Position(-1, 5)));
+        assertNull(board.getCell(new Position(16, 5)));
+        assertNull(board.getCell(new Position(5, -1)));
+        assertNull(board.getCell(new Position(5, 22)));
+        assertNull(board.getCell(null));
+    }
+
+    @Test
+    public void testGetCellValidPositions() {
+        Board board = new Board();
+
+        int lastRow = board.getRows() - 1;
+        int lastCol = board.getCols() - 1;
+
+        assertNotNull(board.getCell(new Position(0, 0)));
+        assertNotNull(board.getCell(new Position(lastRow, lastCol)));
+        assertNotNull(board.getCell(board.getStartPosition()));
+        assertNotNull(board.getCell(board.getExitPosition()));
+    }
+
+    @Test
+    public void testIsWalkableOutOfBounds() {
+        Board board = new Board();
+
+        int rows = board.getRows();
+        int cols = board.getCols();
+
+        assertFalse(board.isWalkable(new Position(-1, 5)));
+        assertFalse(board.isWalkable(new Position(rows, 5)));
+        assertFalse(board.isWalkable(new Position(5, -1)));
+        assertFalse(board.isWalkable(new Position(5, cols)));
+    }
+
+    @Test
+    public void testIsWalkableNull() {
+        Board board = new Board();
+
+        assertFalse(board.isWalkable(null));
+    }
+
 }
 
 
