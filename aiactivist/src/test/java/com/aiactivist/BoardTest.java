@@ -2,6 +2,7 @@ package com.aiactivist;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class BoardTest {
@@ -42,4 +43,57 @@ public class BoardTest {
 
         assertEquals(10, board.getRequiredRegularRewards());
     }
+
+    @Test
+    public void testBoundaryWalls() {
+        Board board = new Board();
+
+        int lastRow = board.getRows() - 1;
+        int lastCol = board.getCols() - 1;
+
+        for (int row = 0; row < board.getRows(); row++) {
+            assertTrue(board.getCell(new Position(row, 0)).isWall());
+            assertTrue(board.getCell(new Position(row, lastCol)).isWall());
+        }
+
+        for (int col = 0; col < board.getCols(); col++) {
+            assertTrue(board.getCell(new Position(0, col)).isWall());
+            assertTrue(board.getCell(new Position(lastRow, col)).isWall());
+        }
+    }
+
+    @Test
+    public void testWallCollision() {
+        Board board = new Board();
+
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                Position position = new Position(row, col);
+                Cell cell = board.getCell(position);
+
+                if (cell.isWall()) {
+                    assertFalse(board.isWalkable(position));
+                }
+            }
+        }
+    }
+
+    @Test
+    public void testWalkableCells() {
+        Board board = new Board();
+
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                Position position = new Position(row, col);
+                Cell cell = board.getCell(position);
+
+                if (!cell.isWall()) {
+                    assertTrue(board.isWalkable(position));
+                }
+            }
+        }
+    }
 }
+
+
+
