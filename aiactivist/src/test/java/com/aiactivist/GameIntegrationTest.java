@@ -218,7 +218,7 @@ public class GameIntegrationTest {
         });
     }
 
-    
+
     //    - Movement -
 
     // One key press moves the player one cell.
@@ -275,6 +275,270 @@ public class GameIntegrationTest {
             step(Direction.LEFT);
             assertPlayerAt(1, 1);
             assertNull(view.result);
+        });
+    }
+
+    // - Rewards and punishments -
+
+    // Stepping on a petition adds 10 points, counts it, and removes it.
+    @Test
+    public void testCollectPetition() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setReward(new RegularReward());
+
+            step(Direction.RIGHT);
+
+            assertEquals(10, player.getScore());
+            assertEquals(1, player.getTotalCollectedRewards());
+            assertNull(board.getCell(new Position(1, 2)).getReward());
+            assertEquals(10, view.lastScore);
+            assertEquals(1, view.lastCollected);
+            assertEquals(10, view.lastRequired);
+        });
+    }
+
+    // Stepping on a bonus adds 20 points but does not count as a petition.
+    @Test
+    public void testCollectBonusReward() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setReward(new BonusReward(20));
+
+            step(Direction.RIGHT);
+
+            assertEquals(20, player.getScore());
+            assertEquals(0, player.getTotalCollectedRewards());
+            assertNull(board.getCell(new Position(1, 2)).getReward());
+        });
+    }
+
+    // An AI chip at the start makes the score -20, which loses the game.
+    @Test
+    public void testAiChipMakesScoreNegativeAndLoses() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setPunishment(new Punishment());
+
+            step(Direction.RIGHT);
+
+            assertEquals(-20, player.getScore());
+            assertNull(board.getCell(new Position(1, 2)).getPunishment());
+            assertEquals(GameState.LOST, view.result);
+            assertEquals(1, view.resultCount);
+        });
+    }
+
+    // Boundary case: a score of exactly 0 does not lose.
+    @Test
+    public void testScoreOfZeroDoesNotLose() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setReward(new RegularReward());
+            board.getCell(new Position(1, 3)).setReward(new RegularReward());
+            board.getCell(new Position(1, 4)).setPunishment(new Punishment());
+
+            step(Direction.RIGHT);
+            step(Direction.RIGHT);
+            step(Direction.RIGHT);
+
+            assertEquals(0, player.getScore());
+            assertNull(view.result);
+        });
+    }
+
+    // Walking back over an empty cell does not collect the petition again.
+    @Test
+    public void testItemsOnlyCollectedOnce() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setReward(new RegularReward());
+
+            step(Direction.RIGHT);
+            step(Direction.LEFT);
+            step(Direction.RIGHT);
+
+            assertEquals(10, player.getScore());
+            assertEquals(1, player.getTotalCollectedRewards());
+        });
+    }
+
+    // - Enemies -
+
+    // An enemy moves one cell per tick toward the player and catches them.
+    @Test
+    public void testEnemyChasesAndCatchesPlayer() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            MovingEnemy enemy = new MovingEnemy("Elon Musk", new Position(1, 4));
+            board.getEnemies().add(enemy);
+
+            tick(1);
+            assertEquals(3, enemy.getPosition().getCol());
+            assertNull(view.result);
+
+            tick(1);
+            assertEquals(2, enemy.getPosition().getCol());
+            assertNull(view.result);
+
+            tick(1);
+            assertEquals(GameState.LOST, view.result);
+        });
+    }
+
+    // Moving onto an enemy's cell loses the game.
+    @Test
+    public void testPlayerWalksIntoEnemy() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getEnemies().add(new MovingEnemy("Sam Altman", new Position(1, 2)));
+
+            step(Direction.RIGHT);
+
+            assertEquals(GameState.LOST, view.result);
+        });
+    }
+
+    // With the real board's enemies, a player who stands still is caught.
+    @Test
+    public void testRealEnemiesEventuallyCatchIdlePlayer() {
+        onFxThread(() -> {
+            startNewGame();
+            clearItems();
+
+            tick(200);
+
+            assertEquals(GameState.LOST, view.result);
+            assertEquals(1, view.resultCount);
+        });
+    }
+
+    // - Winning -
+
+    // Collecting all 10 petitions and reaching the exit wins the game.
+    @Test
+    public void testWinAfterCollectingAllPetitions() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            int[][] petitions = {
+                    {1, 3}, {1, 5}, {1, 7}, {1, 9}, {1, 11},
+                    {1, 13}, {1, 15}, {1, 17}, {1, 19}, {5, 20}
+            };
+            for (int[] p : petitions) {
+                board.getCell(new Position(p[0], p[1])).setReward(new RegularReward());
+            }
+
+            walkToExit();
+
+            assertPlayerAt(14, 20);
+            assertEquals(10, player.getTotalCollectedRewards());
+            assertTrue(player.getScore() >= 100, "score should include all 10 petitions");
+            assertEquals(GameState.WON, view.result);
+            assertEquals(1, view.resultCount);
+        });
+    }
+
+    // Reaching the exit without all petitions does not win.
+    @Test
+    public void testExitWithoutAllPetitionsDoesNotWin() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+
+            walkToExit();
+
+            assertPlayerAt(14, 20);
+            assertEquals(0, player.getTotalCollectedRewards());
+            assertNull(view.result);
+        });
+    }
+
+
+    // - Game over -
+
+    // After the game ends, input and ticks do nothing.
+    @Test
+    public void testNothingChangesAfterGameEnds() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setPunishment(new Punishment());
+            step(Direction.RIGHT);
+            assertEquals(GameState.LOST, view.result);
+            int rendersAtEnd = view.renderCount;
+
+            step(Direction.DOWN);
+            tick(5);
+
+            assertPlayerAt(1, 2);
+            assertEquals(rendersAtEnd, view.renderCount);
+            assertEquals(1, view.resultCount);
+        });
+    }
+
+    // - Pause -
+
+    // Pausing stops ticks and input; resuming ignores keys pressed before.
+    @Test
+    public void testPauseStopsGameAndResumeClearsInput() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+
+            controller.handleInput(Direction.RIGHT);
+            controller.togglePause();
+            assertEquals(Boolean.TRUE, view.pauseShown);
+
+            controller.update();
+            assertPlayerAt(1, 1);
+
+            controller.handleInput(Direction.DOWN);
+            controller.update();
+            assertPlayerAt(1, 1);
+
+            controller.togglePause();
+            assertEquals(Boolean.FALSE, view.pauseShown);
+
+            controller.update();
+            assertPlayerAt(1, 1);
+
+            step(Direction.DOWN);
+            assertPlayerAt(2, 1);
+        });
+    }
+    
+    // Pause cannot be used once the game is over.
+    @Test
+    public void testPauseDoesNothingAfterGameEnds() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            clearItems();
+            board.getCell(new Position(1, 2)).setPunishment(new Punishment());
+            step(Direction.RIGHT);
+            view.pauseShown = null;
+
+            controller.togglePause();
+
+            assertNull(view.pauseShown);
         });
     }
 }
