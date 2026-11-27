@@ -13,7 +13,7 @@ import javafx.scene.input.KeyEvent;
 //Runs the game loops
 public class GameController {
 
-    private static final int TICK_MS = 300;     // time between ticks
+    private static final int TICK_MS = 500;     // time between ticks
     private static final int BONUS_DURATION_TICKS = 20;   // how long a shield stays
     private static final double BONUS_SPAWN_CHANCE = 0.03;
 
@@ -90,8 +90,10 @@ public class GameController {
         }
 
         // Enemies move 1 tick at a time
-        for (MovingEnemy enemy : board.getEnemies()) {
-            enemy.update(board, mainCharacter);
+        if (tickCount % 2 == 0) {
+            for (MovingEnemy enemy : board.getEnemies()) {
+                enemy.update(board, mainCharacter);
+            }
         }
         
         if (isCaughtByEnemy()) {
