@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import java.util.HashSet;
+import java.util.Set;
 
 public class BoardTest {
 
@@ -140,7 +142,53 @@ public class BoardTest {
         assertFalse(board.isWalkable(null));
     }
 
-}
+    @Test
+    public void testEnemies() {
+        Board board = new Board();
 
+        assertEquals(4, board.getEnemies().size());
+
+        for (MovingEnemy enemy : board.getEnemies()) {
+            assertNotNull(enemy);
+            assertNotNull(enemy.getPosition());
+            assertTrue(board.isWalkable(enemy.getPosition()));
+        }
+    }
+
+    @Test
+    public void testEnemySpawnPositions() {
+        Board board = new Board();
+        Set<String> positions = new HashSet<>();
+
+        for (MovingEnemy enemy : board.getEnemies()) {
+            Position pos = enemy.getPosition();
+
+            String key = pos.getRow() + "," + pos.getCol();
+
+            assertTrue(positions.add(key), "Duplicate enemy spawn position: " + key);
+        }
+    }
+
+    @Test
+    public void testRegularRewards() {
+        Board board = new Board();
+        int rewardCount = 0;
+
+        for (int row = 0; row < board.getRows(); row++) {
+            for (int col = 0; col < board.getCols(); col++) {
+                Position pos = new Position(row, col);
+                Cell cell = board.getCell(pos);
+
+                if (cell.getReward() instanceof RegularReward) {
+                    rewardCount++;
+                    assertTrue(board.isWalkable(pos));
+                }
+            }
+        }
+
+        assertEquals(10, rewardCount);
+        assertEquals(board.getRequiredRegularRewards(), rewardCount);
+    }
+}
 
 
