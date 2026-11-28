@@ -2,7 +2,7 @@
 
 ## Build and Run
 
-Make sure Java 17 and Maven are installed before running the game.
+Make sure Java 25 or later and Maven are installed before running the game.
 
 Open a terminal and navigate to the `aiactivist` folder, where `pom.xml` is located.
 
