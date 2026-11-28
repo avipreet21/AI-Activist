@@ -524,7 +524,7 @@ public class GameIntegrationTest {
             assertPlayerAt(2, 1);
         });
     }
-    
+
     // Pause cannot be used once the game is over.
     @Test
     public void testPauseDoesNothingAfterGameEnds() {
@@ -539,6 +539,128 @@ public class GameIntegrationTest {
             controller.togglePause();
 
             assertNull(view.pauseShown);
+        });
+    }
+
+
+    // - Bonus shield -
+
+    // A bonus appears on a valid cell and disappears after 20 ticks.
+    @Test
+    public void testBonusSpawnsAndExpires() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+
+            // The shield appears randomly (3% per tick), so wait for it
+            Position bonusPos = null;
+            BonusReward bonus = null;
+            for (int i = 0; i < 2000 && bonus == null; i++) {
+                controller.update();
+                for (int row = 0; row < board.getRows() && bonus == null; row++) {
+                    for (int col = 0; col < board.getCols(); col++) {
+                        Position pos = new Position(row, col);
+                        if (board.getCell(pos).getReward() instanceof BonusReward) {
+                            bonus = (BonusReward) board.getCell(pos).getReward();
+                            bonusPos = pos;
+                            break;
+                        }
+                    }
+                }
+            }
+            assertNotNull(bonus, "a bonus reward should spawn");
+            assertTrue(board.isWalkable(bonusPos));
+            assertFalse(board.getCell(bonusPos).isStart());
+            assertFalse(board.getCell(bonusPos).isExit());
+
+            tick(19);
+            assertSame(bonus, board.getCell(bonusPos).getReward());
+
+            tick(1);
+            assertNotSame(bonus, board.getCell(bonusPos).getReward());
+        });
+    }
+
+    // - Keyboard -
+
+    // WASD and arrow keys move the player in the right direction.
+    @Test
+    public void testKeyboardWasdAndArrows() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            Scene scene = createSceneWithKeyboard();
+
+            press(scene, KeyCode.D);
+            release(scene, KeyCode.D);
+            press(scene, KeyCode.D);
+            controller.update();
+            assertPlayerAt(1, 2);
+            release(scene, KeyCode.D);
+
+            press(scene, KeyCode.DOWN);
+            controller.update();
+            assertPlayerAt(2, 2);
+            release(scene, KeyCode.DOWN);
+
+            press(scene, KeyCode.A);
+            controller.update();
+            assertPlayerAt(2, 1);
+            release(scene, KeyCode.A);
+
+            press(scene, KeyCode.UP);
+            controller.update();
+            assertPlayerAt(1, 1);
+        });
+    }
+
+    // Holding a key moves every tick; releasing it stops the player.
+    @Test
+    public void testHoldingKeyKeepsMoving() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            Scene scene = createSceneWithKeyboard();
+
+            press(scene, KeyCode.RIGHT);
+            tick(3);
+            assertPlayerAt(1, 4);
+
+            release(scene, KeyCode.RIGHT);
+            tick(3);
+            assertPlayerAt(1, 4);
+        });
+    }
+
+    // Releasing a different key does not stop the current movement.
+    @Test
+    public void testReleasingOtherKeyDoesNotStop() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            Scene scene = createSceneWithKeyboard();
+
+            press(scene, KeyCode.D);
+            release(scene, KeyCode.S);
+            tick(2);
+
+            assertPlayerAt(1, 3);
+        });
+    }
+
+    // Keys that are not game controls are ignored.
+    @Test
+    public void testNonGameKeysIgnored() {
+        onFxThread(() -> {
+            startNewGame();
+            removeEnemies();
+            Scene scene = createSceneWithKeyboard();
+
+            press(scene, KeyCode.SPACE);
+            release(scene, KeyCode.SPACE);
+            tick(2);
+
+            assertPlayerAt(1, 1);
         });
     }
 }
