@@ -22,6 +22,9 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.event.Event;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class GameControllerTest {
@@ -337,7 +340,8 @@ class GameControllerTest {
         when(enemy.getPosition()).thenReturn(
                 new Position(1, 2), new Position(1, 1));
         when(board.getEnemies()).thenReturn(List.of(enemy));
-
+        
+        set("tickCount", 1);
         game.update();
         assertEquals(GameState.LOST, get("state"));
         verify(enemy).update(board, player);
