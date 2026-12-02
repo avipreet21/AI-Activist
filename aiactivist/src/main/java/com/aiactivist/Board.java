@@ -78,57 +78,11 @@ public class Board {
      * Initializes all cells and sets up the map.
      */
     private void initializeBoard() {
-
-        // Create empty cells
-        for (int row = 0; row < ROWS; row++) {
-            for (int col = 0; col < COLS; col++) {
-                cells[row][col] = new Cell();
-            }
-        }
-
-        // Create boundary walls
-        for (int row = 0; row < ROWS; row++) {
-            cells[row][0].setWall(true);
-            cells[row][COLS - 1].setWall(true);
-        }
-
-        for (int col = 0; col < COLS; col++) {
-            cells[0][col].setWall(true);
-            cells[ROWS - 1][col].setWall(true);
-        }
-
-        // Create some internal walls
-        for (int col = 4; col <= 6; col++) {
-            cells[4][col].setWall(true);
-        }
-
-        for (int col = 13; col <= 15; col++) {
-            cells[9][col].setWall(true);
-        }
-
-        for (int row = 7; row <= 8; row++) {
-            cells[row][8].setWall(true);
-        }
-
-        for (int row = 8; row <= 9; row++) {
-            cells[row][4].setWall(true);
-        }
-
-        for (int col = 8; col <= 9; col++) {
-            cells[11][col].setWall(true);
-        }
-
-        for (int col = 12; col <= 13; col++) {
-            cells[13][col].setWall(true);
-        }
-
-        // Set player starting position
-        startPosition = new Position(1, 1);
-        getCell(startPosition).setStart(true);
-
-        // Set exit position
-        exitPosition = new Position(ROWS - 2, COLS - 2);
-        getCell(exitPosition).setExit(true);
+        createEmptyCells();
+        createBoundaryWalls();
+        createInternalWalls();
+        setPlayerStartingPosition();
+        setExitPosition();
     }
 
     /**
@@ -188,5 +142,61 @@ public class Board {
 
     public int getCols() {
         return COLS;
+    }
+
+    public void createEmptyCells() {
+        for (int row = 0; row < ROWS; row++) {
+            for (int col = 0; col < COLS; col++) {
+                cells[row][col] = new Cell();
+            }
+        }
+    }
+
+    public void createBoundaryWalls() {
+        for (int row = 0; row < ROWS; row++) {
+            cells[row][0].setWall(true);
+            cells[row][COLS - 1].setWall(true);
+        }
+
+        for (int col = 0; col < COLS; col++) {
+            cells[0][col].setWall(true);
+            cells[ROWS - 1][col].setWall(true);
+        }
+    }
+
+    public void createInternalWalls() {
+        for (int col = 4; col <= 6; col++) {
+            cells[4][col].setWall(true);
+        }
+
+        for (int col = 13; col <= 15; col++) {
+            cells[9][col].setWall(true);
+        }
+
+        for (int row = 7; row <= 8; row++) {
+            cells[row][8].setWall(true);
+        }
+
+        for (int row = 8; row <= 9; row++) {
+            cells[row][4].setWall(true);
+        }
+
+        for (int col = 8; col <= 9; col++) {
+            cells[11][col].setWall(true);
+        }
+
+        for (int col = 12; col <= 13; col++) {
+            cells[13][col].setWall(true);
+        }
+    }
+
+    public void setPlayerStartingPosition() {
+        startPosition = new Position(1, 1);
+        getCell(startPosition).setStart(true);
+    }
+
+    public void setExitPosition() {
+        exitPosition = new Position(ROWS - 2, COLS - 2);
+        getCell(exitPosition).setExit(true);
     }
 }
