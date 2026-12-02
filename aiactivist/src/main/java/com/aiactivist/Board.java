@@ -30,48 +30,8 @@ public class Board {
         requiredRegularRewards = 0;
 
         initializeBoard();
-
-        // Add regular petition
-        int[][] petitionPositions = {
-            {2, 5},
-            {3, 14},
-            {5, 2},
-            {6, 15},
-            {7, 6},
-            {8, 18},
-            {10, 5},
-            {11, 17},
-            {12, 10},
-            {14, 19}
-        };
-
-        for (int[] position : petitionPositions) {
-            Cell cell = cells[position[0]][position[1]];
-
-            if (cell.isWalkable()) {
-                cell.setReward(new RegularReward());
-                requiredRegularRewards++;
-            }
-        }
-
-        // Add AI chips
-        for (int row = 1; row < ROWS - 1; row++) {
-            for (int col = 1; col < COLS - 1; col++) {
-                Cell cell = cells[row][col];
-
-                if (cell.isWalkable() && !cell.isStart() && !cell.isExit()
-                        && cell.getReward() == null
-                        && (row * 3 + col) % 47 == 0) {
-                    cell.setPunishment(new Punishment());
-                }
-            }
-        }
-
-        // Creates four moving enemies
-        enemies.add(new MovingEnemy("Sundar Pichai", new Position(12,18)));
-        enemies.add(new MovingEnemy("Elon Musk", new Position(13,19)));
-        enemies.add(new MovingEnemy("Sam Altman", new Position(10,16)));
-        enemies.add(new MovingEnemy("Dario Amodei", new Position(14,12)));
+        addRegularPetition();
+        addEnemies();
     }
 
     /**
@@ -198,5 +158,49 @@ public class Board {
     public void setExitPosition() {
         exitPosition = new Position(ROWS - 2, COLS - 2);
         getCell(exitPosition).setExit(true);
+    }
+
+    public void addRegularPetition() {
+        int[][] petitionPositions = {
+            {2, 5},
+            {3, 14},
+            {5, 2},
+            {6, 15},
+            {7, 6},
+            {8, 18},
+            {10, 5},
+            {11, 17},
+            {12, 10},
+            {14, 19}
+        };
+
+        for (int[] position : petitionPositions) {
+            Cell cell = cells[position[0]][position[1]];
+
+            if (cell.isWalkable()) {
+                cell.setReward(new RegularReward());
+                requiredRegularRewards++;
+            }
+        }
+
+        // Add AI chips
+        for (int row = 1; row < ROWS - 1; row++) {
+            for (int col = 1; col < COLS - 1; col++) {
+                Cell cell = cells[row][col];
+
+                if (cell.isWalkable() && !cell.isStart() && !cell.isExit()
+                        && cell.getReward() == null
+                        && (row * 3 + col) % 47 == 0) {
+                    cell.setPunishment(new Punishment());
+                }
+            }
+        }
+    }
+
+    public void addEnemies() {
+        enemies.add(new MovingEnemy("Sundar Pichai", new Position(12,18)));
+        enemies.add(new MovingEnemy("Elon Musk", new Position(13,19)));
+        enemies.add(new MovingEnemy("Sam Altman", new Position(10,16)));
+        enemies.add(new MovingEnemy("Dario Amodei", new Position(14,12)));
     }
 }
