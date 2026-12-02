@@ -19,16 +19,7 @@ public abstract class MovingCharacter {
      */
     public boolean move(Direction direction, Board gameboard) {
         Position next;
-
-        if (direction == Direction.UP) {
-            next = new Position(pos.getRow() - 1, pos.getCol());
-        } else if (direction == Direction.DOWN) {
-            next = new Position(pos.getRow() + 1, pos.getCol());
-        } else if (direction == Direction.LEFT) {
-            next = new Position(pos.getRow(), pos.getCol() - 1);
-        } else {
-            next = new Position(pos.getRow(), pos.getCol() + 1);
-        }
+        next = move(direction);
 
         if (!gameboard.isWalkable(next)) {
             return false;
@@ -39,6 +30,7 @@ public abstract class MovingCharacter {
         
         return true;
     }
+
     /**
      * returns the current position of this player
      * 
@@ -46,5 +38,33 @@ public abstract class MovingCharacter {
      */
     public Position getPosition() {
         return pos;
+    }
+
+    public Position move(Direction direction) {
+        if (direction == Direction.UP) {
+            return moveUp();
+        } else if (direction == Direction.DOWN) {
+            return moveDown();
+        } else if (direction == Direction.LEFT) {
+            return moveLeft();
+        } else {
+            return moveRight();
+        }
+    }
+
+    public Position moveUp() {
+        return new Position(pos.getRow() - 1, pos.getCol());
+    }
+
+    public Position moveDown() {
+        return new Position(pos.getRow() + 1, pos.getCol());
+    }
+
+    public Position moveLeft() {
+        return new Position(pos.getRow(), pos.getCol() - 1);
+    }
+
+    public Position moveRight() {
+        return new Position(pos.getRow(), pos.getCol() + 1);
     }
 }
