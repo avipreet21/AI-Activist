@@ -42,20 +42,4 @@ public class Position {
     public void setCol(int col) {
         this.col = col;
     }
-
-    public void moveRight() {
-        col++;
-    }
-
-    public void moveLeft() {
-        col--;
-    }
-
-    public void moveUp() {
-        row--;
-    }
-
-    public void moveDown() {
-        row++;
-    }
 }

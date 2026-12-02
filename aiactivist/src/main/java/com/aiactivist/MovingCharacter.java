@@ -39,7 +39,6 @@ public abstract class MovingCharacter {
         
         return true;
     }
-
     /**
      * returns the current position of this player
      * 
