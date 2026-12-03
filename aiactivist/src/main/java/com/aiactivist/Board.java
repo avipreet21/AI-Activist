@@ -159,21 +159,21 @@ public class Board {
     }
 
     private void addRegularRewards() {
-        int[][] petitionPositions = {
-            {2, 5},
-            {3, 14},
-            {5, 2},
-            {6, 15},
-            {7, 6},
-            {8, 18},
-            {10, 5},
-            {11, 17},
-            {12, 10},
-            {14, 19}
+        Position[] petitionPositions = {
+            new Position(2, 5),
+            new Position(3, 14),
+            new Position(5, 2),
+            new Position(6, 15),
+            new Position(7, 6),
+            new Position(8, 18),
+            new Position(10, 5),
+            new Position(11, 17),
+            new Position(12, 10),
+            new Position(14, 19)
         };
 
-        for (int[] position : petitionPositions) {
-            Cell cell = cells[position[0]][position[1]];
+        for (Position position : petitionPositions) {
+            Cell cell = getCell(position);
 
             if (cell.isWalkable()) {
                 cell.setReward(new RegularReward());
