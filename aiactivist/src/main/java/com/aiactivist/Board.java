@@ -154,6 +154,11 @@ public class Board {
     }
 
     public void addRegularPetition() {
+        addRegularRewards();
+        addPunishments();
+    }
+
+    private void addRegularRewards() {
         int[][] petitionPositions = {
             {2, 5},
             {3, 14},
@@ -175,20 +180,21 @@ public class Board {
                 requiredRegularRewards++;
             }
         }
+    }
 
-        // Add AI chips
+    private void addPunishments() {
         for (int row = 1; row < ROWS - 1; row++) {
             for (int col = 1; col < COLS - 1; col++) {
                 Cell cell = cells[row][col];
 
-                if (cell.isWalkable() && !cell.isStart() && !cell.isExit()
-                        && cell.getReward() == null
-                        && (row * 3 + col) % 47 == 0) {
+                if (cell.isWalkable() && !cell.isStart() && !cell.isExit() && cell.getReward() == null && (row * 3 + col) % 47 == 0) {
                     cell.setPunishment(new Punishment());
                 }
             }
         }
     }
+
+
 
     public void addEnemies() {
         enemies.add(new MovingEnemy("Sundar Pichai", new Position(12,18)));
