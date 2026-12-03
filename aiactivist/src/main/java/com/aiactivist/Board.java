@@ -113,40 +113,33 @@ public class Board {
     }
 
     public void createBoundaryWalls() {
-        for (int row = 0; row < ROWS; row++) {
-            cells[row][0].setWall(true);
-            cells[row][COLS - 1].setWall(true);
-        }
+        createVerticalWall(0, 0, ROWS - 1);
+        createVerticalWall(COLS - 1, 0, ROWS - 1);
 
-        for (int col = 0; col < COLS; col++) {
-            cells[0][col].setWall(true);
-            cells[ROWS - 1][col].setWall(true);
-        }
+        createHorizontalWall(0, 0, COLS - 1);
+        createHorizontalWall(ROWS - 1, 0, COLS - 1);
     }
 
     public void createInternalWalls() {
-        for (int col = 4; col <= 6; col++) {
-            cells[4][col].setWall(true);
-        }
+        createHorizontalWall(4, 4, 6);
+        createHorizontalWall(9, 13, 15);
 
-        for (int col = 13; col <= 15; col++) {
-            cells[9][col].setWall(true);
-        }
+        createVerticalWall(8, 7, 8);
+        createVerticalWall(4, 8, 9);
 
-        for (int row = 7; row <= 8; row++) {
-            cells[row][8].setWall(true);
-        }
+        createHorizontalWall(11, 8, 9);
+        createHorizontalWall(13, 12, 13);
+    }
 
-        for (int row = 8; row <= 9; row++) {
-            cells[row][4].setWall(true);
+    private void createHorizontalWall(int row, int startCol, int endCol) {
+        for (int col = startCol; col <= endCol; col++) {
+            cells[row][col].setWall(true);
         }
+    }
 
-        for (int col = 8; col <= 9; col++) {
-            cells[11][col].setWall(true);
-        }
-
-        for (int col = 12; col <= 13; col++) {
-            cells[13][col].setWall(true);
+    private void createVerticalWall(int col, int startRow, int endRow) {
+        for (int row = startRow; row <= endRow; row++) {
+            cells[row][col].setWall(true);
         }
     }
 
