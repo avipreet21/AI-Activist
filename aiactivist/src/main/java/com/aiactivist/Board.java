@@ -14,6 +14,9 @@ public class Board {
     public static final int ROWS = 16;
     public static final int COLS = 22;
 
+    private static final int ROW_MULTIPLIER = 3;
+    private static final int PLACEMENT_MODULUS = 47;
+
     private Cell[][] cells;
     private List<MovingEnemy> enemies;
     private int requiredRegularRewards;
@@ -187,7 +190,7 @@ public class Board {
             for (int col = 1; col < COLS - 1; col++) {
                 Cell cell = cells[row][col];
 
-                if (cell.isWalkable() && !cell.isStart() && !cell.isExit() && cell.getReward() == null && (row * 3 + col) % 47 == 0) {
+                if (cell.isWalkable() && !cell.isStart() && !cell.isExit() && cell.getReward() == null && (row * ROW_MULTIPLIER + col) % PLACEMENT_MODULUS == 0) {
                     cell.setPunishment(new Punishment());
                 }
             }
