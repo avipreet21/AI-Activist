@@ -190,7 +190,7 @@ public class Board {
             for (int col = 1; col < COLS - 1; col++) {
                 Cell cell = cells[row][col];
 
-                if (cell.isWalkable() && !cell.isStart() && !cell.isExit() && cell.getReward() == null && (row * ROW_MULTIPLIER + col) % PLACEMENT_MODULUS == 0) {
+                if (canPlacePunishment(cell, row, col)) {
                     cell.setPunishment(new Punishment());
                 }
             }
@@ -204,5 +204,13 @@ public class Board {
         enemies.add(new MovingEnemy("Elon Musk", new Position(13,19)));
         enemies.add(new MovingEnemy("Sam Altman", new Position(10,16)));
         enemies.add(new MovingEnemy("Dario Amodei", new Position(14,12)));
+    }
+
+    public boolean canPlacePunishment(Cell cell, int row, int col) {
+        return cell.isWalkable() && 
+            !cell.isStart() && 
+            !cell.isExit() && 
+            cell.getReward() == null && 
+            (row * ROW_MULTIPLIER + col) % PLACEMENT_MODULUS == 0;
     }
 }
