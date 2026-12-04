@@ -132,22 +132,7 @@ public class GameView {
         gc.drawImage(exitImage, x, y, TILE_SIZE, TILE_SIZE);
 
         // Draw Enemy
-        for (MovingEnemy enemy : board.getEnemies()) {
-            Position position = enemy.getPosition();
-            x = position.getCol() * TILE_SIZE;
-            y = position.getRow() * TILE_SIZE;
-
-            // Different types of enemies
-            if (enemy.getName().equals("Sundar Pichai")) {
-                gc.drawImage(sundarImage, x, y, TILE_SIZE, TILE_SIZE);
-            } else if (enemy.getName().equals("Elon Musk")) {
-                gc.drawImage(elonImage, x, y, TILE_SIZE, TILE_SIZE);
-            } else if (enemy.getName().equals("Sam Altman")) {
-                gc.drawImage(samImage, x, y, TILE_SIZE, TILE_SIZE);
-            } else {
-                gc.drawImage(darioImage, x, y, TILE_SIZE, TILE_SIZE);
-            }
-        }
+        renderEnemies(board);
 
         // Draw player
         Position playerPos = mainCharacter.getPosition();
@@ -893,5 +878,24 @@ pauseButton.setFocusTraversable(false);
         }
 
         return grid;
+    }
+
+    public void renderEnemies(Board board) {
+        for (MovingEnemy enemy : board.getEnemies()) {
+            Position position = enemy.getPosition();
+            int x = position.getCol() * TILE_SIZE;
+            int y = position.getRow() * TILE_SIZE;
+
+            // Different types of enemies
+            if (enemy.getName().equals("Sundar Pichai")) {
+                gc.drawImage(sundarImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else if (enemy.getName().equals("Elon Musk")) {
+                gc.drawImage(elonImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else if (enemy.getName().equals("Sam Altman")) {
+                gc.drawImage(samImage, x, y, TILE_SIZE, TILE_SIZE);
+            } else {
+                gc.drawImage(darioImage, x, y, TILE_SIZE, TILE_SIZE);
+            }
+        }
     }
 }
