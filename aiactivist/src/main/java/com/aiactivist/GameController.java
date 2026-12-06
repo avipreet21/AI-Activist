@@ -27,6 +27,7 @@ public class GameController {
     private final Random random = new Random();
     private int tickCount;
     private Direction pendingDirection;  // key pressed since the last tick
+    private Direction heldDirection;
     private BonusReward activeBonus;     // shield on the board or null
     private Position activeBonusPosition;
 
@@ -56,6 +57,8 @@ public class GameController {
 
         activeBonus = null;
         activeBonusPosition = null;
+        pendingDirection = null;
+        heldDirection = null;
 
         view.render(board, mainCharacter);
         timer.play();
@@ -67,6 +70,7 @@ public class GameController {
      * and refresh the display
      */
     public void update() {
+
         if (state != GameState.RUNNING) {
             return;
         }
@@ -75,13 +79,7 @@ public class GameController {
         elapsedSeconds = (tickCount * TICK_MS) / 1000;
 
         // Move the player at most one cell per tick
-        if (pendingDirection != null) {
-            boolean moved = mainCharacter.move(pendingDirection, board);
-
-            if (moved) {
-                handleCellContents();
-            }
-        }
+        updatePlayerMovement();
 
         if (state != GameState.RUNNING) {
             return;
@@ -127,6 +125,35 @@ public class GameController {
             return true;
         }
         return false;
+    }
+     /**
+    * Updates the player's movement once per game tick.
+    * Prioritizes buffered keyboard input over the currently held key.
+    * Handles rewards and punishments after successful movement.
+    */
+    private void updatePlayerMovement() {
+        Direction direction;
+
+        // Prioritize the most recent keyboard input
+        if (pendingDirection != null) {
+            direction = pendingDirection;
+        } else {
+            // Continue moving if a movement key is still held
+            direction = heldDirection;
+        }
+
+        // Clear the buffered input after retrieving it
+        pendingDirection = null;
+
+        // Move only if a valid direction is available
+        if (direction != null) {
+            boolean moved = mainCharacter.move(direction, board);
+
+            // Process rewards and punishments after successful movement
+            if (moved) {
+                handleCellContents();
+            }
+        }
     }
 
     /**
@@ -224,8 +251,8 @@ public class GameController {
             };
 
             if (direction != null) {
-                if (pendingDirection == direction) {
-                    pendingDirection = null;
+                if (heldDirection == direction) {
+                    heldDirection = null;
                 }
                 event.consume();
             }
@@ -240,6 +267,7 @@ public class GameController {
     public void handleInput(Direction direction) {
         if (state == GameState.RUNNING && direction != null) {
             pendingDirection = direction;
+            heldDirection = direction;
         }
     }
 
