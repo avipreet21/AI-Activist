@@ -44,7 +44,10 @@ public class GameController {
         timer.stop();
 
         board = new Board();
-        mainCharacter = new MainCharacter(board.getStartPosition());
+
+        // Copy the start position so moving the player doesn't move the board's start cell
+        Position start = board.getStartPosition();
+        mainCharacter = new MainCharacter(new Position(start.getRow(), start.getCol()));
 
         state = GameState.RUNNING;
         elapsedSeconds = 0;
