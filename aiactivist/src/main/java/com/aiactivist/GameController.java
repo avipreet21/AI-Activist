@@ -84,8 +84,7 @@ public class GameController {
             return;
         }
 
-        if (isCaughtByEnemy()) {
-            endGame(GameState.LOST);
+        if (endIfCaught()) {
             return;
         }
 
@@ -96,8 +95,7 @@ public class GameController {
             }
         }
         
-        if (isCaughtByEnemy()) {
-            endGame(GameState.LOST);
+        if (endIfCaught()) {
             return;
         }
 
@@ -119,6 +117,15 @@ public class GameController {
                 mainCharacter.getTotalCollectedRewards(),
                 board.getRequiredRegularRewards()
         );
+    }
+
+    // Ends the game as lost if an enemy has caught the player
+    private boolean endIfCaught() {
+        if (isCaughtByEnemy()) {
+            endGame(GameState.LOST);
+            return true;
+        }
+        return false;
     }
 
     /**
