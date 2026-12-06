@@ -201,7 +201,6 @@ public class GameController {
             };
 
             if (direction != null) {
-                System.out.println("Direction: " + direction);
                 handleInput(direction);
                 event.consume();
             }
