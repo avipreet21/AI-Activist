@@ -385,39 +385,75 @@ class GameControllerTest {
         });
     }
 
-    @Test
-    void keyboardPressesAndReleases() throws Exception {
-        onFX(() -> {
-            Scene scene = new Scene(new Group());
-            game.setupKeyboardInput(scene);
+  @Test
+void keyboardPressesAndReleases() throws Exception {
+    onFX(() -> {
+        Scene scene = new Scene(new Group());
+        game.setupKeyboardInput(scene);
 
-            KeyCode[] keys = {KeyCode.W, KeyCode.UP, KeyCode.S, KeyCode.DOWN,
-                              KeyCode.A, KeyCode.LEFT, KeyCode.D, KeyCode.RIGHT};
-            Direction[] directions = {Direction.UP, Direction.UP, Direction.DOWN,
-                                      Direction.DOWN, Direction.LEFT, Direction.LEFT,
-                                      Direction.RIGHT, Direction.RIGHT};
+        KeyCode[] keys = {
+            KeyCode.W, KeyCode.UP,
+            KeyCode.S, KeyCode.DOWN,
+            KeyCode.A, KeyCode.LEFT,
+            KeyCode.D, KeyCode.RIGHT
+        };
 
-            for (int i = 0; i < keys.length; i++) {
-                KeyEvent press = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", keys[i],
-                                              false, false, false, false);
-                Event.fireEvent(scene, press);
-                assertEquals(directions[i], get("pendingDirection"));
+        Direction[] directions = {
+            Direction.UP, Direction.UP,
+            Direction.DOWN, Direction.DOWN,
+            Direction.LEFT, Direction.LEFT,
+            Direction.RIGHT, Direction.RIGHT
+        };
 
-                KeyEvent release = new KeyEvent(KeyEvent.KEY_RELEASED, "", "", keys[i],
-                                                false, false, false, false);
-                Event.fireEvent(scene, release);
-                assertNull(get("pendingDirection"));
-            }
+        for (int i = 0; i < keys.length; i++) {
 
-            Event.fireEvent(scene, new KeyEvent(KeyEvent.KEY_PRESSED, "", "",
-                    KeyCode.SPACE, false, false, false, false));
-            assertNull(get("pendingDirection"));
-            Event.fireEvent(scene, new KeyEvent(KeyEvent.KEY_RELEASED, "", "",
-                    KeyCode.SPACE, false, false, false, false));
-            assertNull(get("pendingDirection"));
-            return null;
-        });
-    }
+            // Simulate pressing a movement key
+            KeyEvent press = new KeyEvent(
+                    KeyEvent.KEY_PRESSED, "", "", keys[i],
+                    false, false, false, false);
+
+            Event.fireEvent(scene, press);
+
+            // Both directions should store the keyboard input
+            assertEquals(directions[i], get("pendingDirection"));
+            assertEquals(directions[i], get("heldDirection"));
+
+            // Simulate releasing the movement key
+            KeyEvent release = new KeyEvent(
+                    KeyEvent.KEY_RELEASED, "", "", keys[i],
+                    false, false, false, false);
+
+            Event.fireEvent(scene, release);
+
+            // Continuous movement should stop
+            assertNull(get("heldDirection"));
+
+            // Buffered input should remain until the next tick
+            assertEquals(directions[i], get("pendingDirection"));
+        }
+
+        // Clear buffered input before testing non-movement keys
+        set("pendingDirection", null);
+
+        // Pressing SPACE should not register movement
+        Event.fireEvent(scene, new KeyEvent(
+                KeyEvent.KEY_PRESSED, "", "", KeyCode.SPACE,
+                false, false, false, false));
+
+        assertNull(get("pendingDirection"));
+        assertNull(get("heldDirection"));
+
+        // Releasing SPACE should not register movement
+        Event.fireEvent(scene, new KeyEvent(
+                KeyEvent.KEY_RELEASED, "", "", KeyCode.SPACE,
+                false, false, false, false));
+
+        assertNull(get("pendingDirection"));
+        assertNull(get("heldDirection"));
+
+        return null;
+    });
+}
 
     @Test
     void keyboardReleaseOfDifferentKeyKeepsDirection() throws Exception {

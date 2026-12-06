@@ -385,15 +385,15 @@ public class GameIntegrationTest {
             MovingEnemy enemy = new MovingEnemy("Elon Musk", new Position(1, 4));
             board.getEnemies().add(enemy);
 
-            tick(2);
+            tick(1);
             assertEquals(3, enemy.getPosition().getCol());
             assertNull(view.result);
 
-            tick(2);
+            tick(1);
             assertEquals(2, enemy.getPosition().getCol());
             assertNull(view.result);
 
-            tick(2);
+            tick(1);
             assertEquals(GameState.LOST, view.result);
         });
     }

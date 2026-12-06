@@ -329,10 +329,20 @@ public class GameController {
         if (state == GameState.RUNNING) {
             state = GameState.PAUSED;
             timer.stop();
+
+            // Clear buffered and held keyboard inputs
+            pendingDirection = null;
+            heldDirection = null;
+
             view.updatePauseDisplay(true);
+
         } else if (state == GameState.PAUSED) {
             state = GameState.RUNNING;
+
+            // Prevent movement from previous keyboard inputs
             pendingDirection = null;
+            heldDirection = null;
+
             timer.play();
             view.updatePauseDisplay(false);
         }
