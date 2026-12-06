@@ -107,13 +107,18 @@ public class GameController {
 
         if (state == GameState.RUNNING) {
             view.render(board, mainCharacter);
-            view.updateGameStat(
+            refreshStats();
+        }
+    }
+
+    // Sends the current score, time and petition count to the view
+    private void refreshStats() {
+        view.updateGameStat(
                 mainCharacter.getScore(),
                 elapsedSeconds,
                 mainCharacter.getTotalCollectedRewards(),
                 board.getRequiredRegularRewards()
-            );
-        }
+        );
     }
 
     /**
@@ -145,12 +150,7 @@ public class GameController {
         state = result;
         timer.stop();
 
-        view.updateGameStat(
-            mainCharacter.getScore(),
-            elapsedSeconds,
-            mainCharacter.getTotalCollectedRewards(),
-            board.getRequiredRegularRewards()
-        );
+        refreshStats();
 
         view.showGameResult(result, mainCharacter, elapsedSeconds);
     }
