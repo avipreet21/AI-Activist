@@ -41,15 +41,12 @@ public abstract class MovingCharacter {
     }
 
     public Position move(Direction direction) {
-        if (direction == Direction.UP) {
-            return moveUp();
-        } else if (direction == Direction.DOWN) {
-            return moveDown();
-        } else if (direction == Direction.LEFT) {
-            return moveLeft();
-        } else {
-            return moveRight();
-        }
+        return switch (direction) {
+            case UP -> moveUp();
+            case DOWN -> moveDown();
+            case LEFT -> moveLeft();
+            case RIGHT -> moveRight();
+        };
     }
 
     public Position moveUp() {
