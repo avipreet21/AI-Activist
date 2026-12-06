@@ -9,6 +9,7 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.KeyCode;
 
 //Runs the game loops
 public class GameController {
@@ -218,6 +219,20 @@ public class GameController {
             cell.setPunishment(null);
         }
     }
+    
+    /**
+     * Converts a keyboard key into its corresponding movement direction.
+     * Returns null if the key is not a movement control.
+     */
+    private Direction getDirection(KeyCode key) {
+        return switch (key) {
+            case W, UP -> Direction.UP;
+            case S, DOWN -> Direction.DOWN;
+            case A, LEFT -> Direction.LEFT;
+            case D, RIGHT -> Direction.RIGHT;
+            default -> null;
+        };
+    }
 
     /**
      * Sets up keyboard input for player movement.
@@ -227,13 +242,7 @@ public class GameController {
      */
     public void setupKeyboardInput(Scene scene) {
         scene.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
-            Direction direction = switch (event.getCode()) {
-                case W, UP -> Direction.UP;
-                case S, DOWN -> Direction.DOWN;
-                case A, LEFT -> Direction.LEFT;
-                case D, RIGHT -> Direction.RIGHT;
-                default -> null;
-            };
+            Direction direction = getDirection(event.getCode());
 
             if (direction != null) {
                 handleInput(direction);
@@ -242,13 +251,7 @@ public class GameController {
         });
 
         scene.addEventHandler(KeyEvent.KEY_RELEASED, event -> {
-            Direction direction = switch (event.getCode()) {
-                case W, UP -> Direction.UP;
-                case S, DOWN -> Direction.DOWN;
-                case A, LEFT -> Direction.LEFT;
-                case D, RIGHT -> Direction.RIGHT;
-                default -> null;
-            };
+            Direction direction = getDirection(event.getCode());
 
             if (direction != null) {
                 if (heldDirection == direction) {
