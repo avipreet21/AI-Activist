@@ -42,4 +42,16 @@ public class Position {
     public void setCol(int col) {
         this.col = col;
     }
+
+    /**
+     * Checks whether another position has the same coordinates.
+     *
+     * @param other the position to compare
+     * @return true if both positions have the same row and column
+     */
+    public boolean samePosition(Position other) {
+        return getRow() == other.getRow()
+            && getCol() == other.getCol();
+}
+
 }

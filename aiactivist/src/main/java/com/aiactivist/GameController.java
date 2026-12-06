@@ -166,10 +166,8 @@ public class GameController {
         Position playerPos = mainCharacter.getPosition();
 
         for (MovingEnemy enemy : board.getEnemies()) {
-            Position enemyPos = enemy.getPosition();
 
-            if (playerPos.getRow() == enemyPos.getRow() &&
-                playerPos.getCol() == enemyPos.getCol()) {
+            if (playerPos.samePosition(enemy.getPosition())) {
                     return true;
             }
         }
@@ -387,27 +385,16 @@ public class GameController {
             return false;
         }
 
-        if (samePosition(pos, mainCharacter.getPosition())){
+        if (pos.samePosition(mainCharacter.getPosition())){
             return false;
         }
 
         for (MovingEnemy enemy : board.getEnemies()) {
-            if (samePosition(pos, enemy.getPosition())) {
+            if (pos.samePosition(enemy.getPosition())) {
                 return false;
             }
         }
 
         return true;
-    }
-
-    /**
-     * Checks if the two positions are at the same place
-     * 
-     * @param a the position to compare
-     * @param b the position to compare
-     * @return whether the two positions are the same place
-     */
-    private boolean samePosition(Position a, Position b) {
-        return a.getRow() == b.getRow() && a.getCol() == b.getCol();
     }
 }
