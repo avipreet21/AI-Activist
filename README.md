@@ -15,8 +15,17 @@ mvn clean package
 To run the game:
 
 ```bash
-mvn org.openjfx:javafx-maven-plugin:0.0.8:run -Djavafx.mainClass=com.aiactivist.App
+mvn javafx:run
 ```
+
+To run the game directly from the generated JAR:
+
+```bash
+java -jar target/aiactivist-1.0-SNAPSHOT.jar
+```
+
+The generated JAR is platform-specific and has been tested on Windows 11.
+
 
 ## Testing
 
@@ -41,3 +50,13 @@ mvn clean verify
 ```
 
 The report can be found at `target/site/jacoco/index.html`. Open this file in a browser to view the results.
+
+## Javadocs
+
+To generate the API documentation:
+
+```bash
+mvn javadoc:javadoc
+```
+
+The documentation can be found at `target/reports/apidocs/index.html`. Open this file in a browser to view the documentation.
