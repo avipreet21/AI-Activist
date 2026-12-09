@@ -90,10 +90,12 @@ public class GameController {
             return;
         }
 
-        // Enemies move 1 tick at a time
-        for (MovingEnemy enemy : board.getEnemies()) {
+        // Enemies move once every two ticks
+        if (tickCount % 2 == 0) {
+            for (MovingEnemy enemy : board.getEnemies()) {
                 enemy.update(board, mainCharacter);
             }
+        }
         
         if (endIfCaught()) {
             return;

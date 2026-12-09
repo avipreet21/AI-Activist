@@ -375,7 +375,7 @@ public class GameIntegrationTest {
 
     // - Enemies -
 
-    // An enemy moves one cell per tick toward the player and catches them.
+    // An enemy moves one cell every two ticks toward the player and catches them.
     @Test
     public void testEnemyChasesAndCatchesPlayer() {
         onFxThread(() -> {
@@ -385,15 +385,15 @@ public class GameIntegrationTest {
             MovingEnemy enemy = new MovingEnemy("Elon Musk", new Position(1, 4));
             board.getEnemies().add(enemy);
 
-            tick(1);
+            tick(2);
             assertEquals(3, enemy.getPosition().getCol());
             assertNull(view.result);
 
-            tick(1);
+            tick(2);
             assertEquals(2, enemy.getPosition().getCol());
             assertNull(view.result);
 
-            tick(1);
+            tick(2);
             assertEquals(GameState.LOST, view.result);
         });
     }
