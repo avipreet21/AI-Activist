@@ -1,0 +1,44 @@
+
+name: Java Build and Test
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: aiactivist
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+          cache-dependency-path: aiactivist/pom.xml
+
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgtk-3-0t64
+
+      - name: Build and run tests
+        run: xvfb-run -a mvn --batch-mode clean verify
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: aiactivist/target/site/jacoco/
