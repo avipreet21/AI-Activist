@@ -6,6 +6,7 @@
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven)
 ![JUnit](https://img.shields.io/badge/JUnit-25A162?style=flat-square&logo=junit5&logoColor=white)
 ![JaCoCo](https://img.shields.io/badge/Coverage-JaCoCo-green?style=flat-square)
+[![Java Build and Test](https://github.com/avipreet21/AI-Activist/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/avipreet21/AI-Activist/actions/workflows/build.yml)
 
 ## Overview
 
