@@ -25,7 +25,7 @@ Originally developed as a team project for CMPT 276 (Introduction to Software En
 
 ## Gameplay Demonstration
 
-![AI Activist Gameplay]()
+![AI Activist Gameplay](Designs/Mockup.png)
 
 ## Technical Features
 
